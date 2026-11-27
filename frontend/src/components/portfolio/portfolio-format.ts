@@ -1,5 +1,86 @@
-import type { LanguageCode } from "@/types/api";
+import type { LanguageCode, SkillDomain, SkillProficiency } from "@/types/api";
 import { localeTags } from "@/lib/i18n";
+
+export const skillDomainOrder: SkillDomain[] = [
+  "ios",
+  "android",
+  "frontend",
+  "backend",
+  "cross_platform",
+];
+
+export const skillKindOrder = [
+  "language",
+  "framework",
+  "tool",
+  "database",
+  "cloud",
+  "os",
+  "other",
+] as const;
+
+export const roleSkillDomains: Record<string, SkillDomain[]> = {
+  mobile: ["ios", "android", "cross_platform"],
+  web: ["frontend", "backend", "cross_platform"],
+};
+
+export const skillDomainLabels: Record<LanguageCode, Record<SkillDomain, string>> =
+  {
+    en: {
+      ios: "iOS",
+      android: "Android",
+      frontend: "Frontend",
+      backend: "Backend",
+      cross_platform: "Cross-platform",
+    },
+    ja: {
+      ios: "iOS",
+      android: "Android",
+      frontend: "フロントエンド",
+      backend: "バックエンド",
+      cross_platform: "クロスプラットフォーム",
+    },
+    "zh-Hant-TW": {
+      ios: "iOS",
+      android: "Android",
+      frontend: "前端",
+      backend: "後端",
+      cross_platform: "跨平台",
+    },
+    ko: {
+      ios: "iOS",
+      android: "Android",
+      frontend: "프론트엔드",
+      backend: "백엔드",
+      cross_platform: "크로스 플랫폼",
+    },
+  };
+
+export const skillProficiencyLabels: Record<
+  LanguageCode,
+  Record<SkillProficiency, string>
+> = {
+  en: {
+    beginner: "Learning",
+    intermediate: "Intermediate",
+    expert: "Expert",
+  },
+  ja: {
+    beginner: "学習中",
+    intermediate: "実務可",
+    expert: "エキスパート",
+  },
+  "zh-Hant-TW": {
+    beginner: "學習中",
+    intermediate: "熟練",
+    expert: "專家",
+  },
+  ko: {
+    beginner: "학습 중",
+    intermediate: "실무 가능",
+    expert: "전문가",
+  },
+};
 
 export const skillCategoryLabels: Record<
   LanguageCode,

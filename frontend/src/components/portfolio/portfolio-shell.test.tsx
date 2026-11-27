@@ -26,7 +26,7 @@ describe("PortfolioShell", () => {
   it("marks profile navigation active on the home route", () => {
     render(
       <PortfolioShell locale="en">
-        <ProfileSection locale="en" profile={null} failed={false} />
+        <ProfileSection locale="en" profile={null} skills={[]} failed={false} />
       </PortfolioShell>,
     );
 

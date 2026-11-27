@@ -18,6 +18,46 @@ class Profile(UUIDModel):
         return translation.display_name if translation else None
 
 
+class ProfileRole(UUIDModel):
+    ROLE_KEY_CHOICES = [
+        ("mobile", "Mobile"),
+        ("web", "Web"),
+    ]
+
+    profile = models.ForeignKey(Profile, related_name="roles", on_delete=models.CASCADE)
+    key = models.CharField(max_length=32, choices=ROLE_KEY_CHOICES)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "key"]
+        constraints = [
+            models.UniqueConstraint(fields=["profile", "key"], name="unique_profile_role_key"),
+        ]
+
+    def __str__(self):
+        return f"{self.profile_id} / {self.key}"
+
+
+class ProfileRoleTranslation(UUIDModel):
+    role = models.ForeignKey(ProfileRole, related_name="translations", on_delete=models.CASCADE)
+    language_code = models.CharField(max_length=10, choices=LANGUAGE_CODE_CHOICES, default="en")
+    label = models.CharField(max_length=120)
+    short_label = models.CharField(max_length=60, blank=True)
+    summary = models.TextField(blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["role", "language_code"],
+                name="unique_profile_role_language",
+            ),
+        ]
+        ordering = ["language_code"]
+
+    def __str__(self):
+        return f"{self.role_id} / {self.language_code}"
+
+
 class ProfileTranslation(UUIDModel):
     profile = models.ForeignKey(Profile, related_name="translations", on_delete=models.CASCADE)
     language_code = models.CharField(max_length=10, choices=LANGUAGE_CODE_CHOICES, default="en")

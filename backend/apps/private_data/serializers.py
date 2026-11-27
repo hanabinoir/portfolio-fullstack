@@ -158,6 +158,15 @@ class AdminSkillSerializer(serializers.Serializer):
     category = serializers.ChoiceField(
         required=False, choices=[choice[0] for choice in Skill.CATEGORY_CHOICES]
     )
+    domain = serializers.ChoiceField(
+        required=False, choices=[choice[0] for choice in Skill.DOMAIN_CHOICES]
+    )
+    proficiency_level = serializers.ChoiceField(
+        required=False, choices=[choice[0] for choice in Skill.PROFICIENCY_CHOICES]
+    )
+    experience_source = serializers.ChoiceField(
+        required=False, choices=[choice[0] for choice in Skill.EXPERIENCE_SOURCE_CHOICES]
+    )
     display_name = serializers.CharField(required=False, allow_blank=False)
     description = serializers.CharField(required=False, allow_blank=True)
     duration_months = serializers.IntegerField(required=False, allow_null=True, min_value=0)
@@ -180,6 +189,9 @@ class AdminSkillSerializer(serializers.Serializer):
             slug=validated_data.get("slug")
             or (validated_data.get("name") or "new-skill").lower().replace(" ", "-"),
             category=validated_data.get("category", "other"),
+            domain=validated_data.get("domain", "frontend"),
+            proficiency_level=validated_data.get("proficiency_level", "intermediate"),
+            experience_source=validated_data.get("experience_source", "professional"),
             duration_months=validated_data.get("duration_months"),
             is_featured=validated_data.get("is_featured", False),
             order=validated_data.get("order", 0),
@@ -191,6 +203,13 @@ class AdminSkillSerializer(serializers.Serializer):
         instance.name = validated_data.get("name", instance.name)
         instance.slug = validated_data.get("slug", instance.slug)
         instance.category = validated_data.get("category", instance.category)
+        instance.domain = validated_data.get("domain", instance.domain)
+        instance.proficiency_level = validated_data.get(
+            "proficiency_level", instance.proficiency_level
+        )
+        instance.experience_source = validated_data.get(
+            "experience_source", instance.experience_source
+        )
         instance.duration_months = validated_data.get("duration_months", instance.duration_months)
         instance.is_featured = validated_data.get("is_featured", instance.is_featured)
         instance.order = validated_data.get("order", instance.order)

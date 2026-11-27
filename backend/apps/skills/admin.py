@@ -5,7 +5,15 @@ from .models import Skill, SkillSourceClaim, SkillTranslation
 
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug", "category", "duration_months", "is_featured")
+    list_display = (
+        "name",
+        "slug",
+        "domain",
+        "category",
+        "proficiency_level",
+        "duration_months",
+        "is_featured",
+    )
     search_fields = ("name", "slug")
 
 

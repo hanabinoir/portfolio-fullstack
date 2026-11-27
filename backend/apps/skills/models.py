@@ -14,9 +14,35 @@ class Skill(UUIDModel):
         ("other", "Other"),
     ]
 
+    DOMAIN_CHOICES = [
+        ("ios", "iOS"),
+        ("android", "Android"),
+        ("frontend", "Frontend"),
+        ("backend", "Backend"),
+        ("cross_platform", "Cross-platform"),
+    ]
+
+    PROFICIENCY_CHOICES = [
+        ("beginner", "Beginner"),
+        ("intermediate", "Intermediate"),
+        ("expert", "Expert"),
+    ]
+
+    EXPERIENCE_SOURCE_CHOICES = [
+        ("professional", "Professional"),
+        ("non_professional", "Non-professional"),
+    ]
+
     name = models.CharField(max_length=120)
     slug = models.SlugField(max_length=120, unique=True)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default="other")
+    domain = models.CharField(max_length=20, choices=DOMAIN_CHOICES, default="frontend")
+    proficiency_level = models.CharField(
+        max_length=20, choices=PROFICIENCY_CHOICES, default="intermediate"
+    )
+    experience_source = models.CharField(
+        max_length=24, choices=EXPERIENCE_SOURCE_CHOICES, default="professional"
+    )
     duration_months = models.PositiveIntegerField(null=True, blank=True)
     is_featured = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)

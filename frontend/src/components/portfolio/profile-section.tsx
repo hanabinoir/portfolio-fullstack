@@ -1,15 +1,57 @@
 import Image from "next/image";
-import type { LanguageCode, ProfileResponse } from "@/types/api";
+import Link from "next/link";
+import type { LanguageCode, ProfileResponse, SkillResponse } from "@/types/api";
 import { messages } from "@/lib/i18n";
+import { roleSkillDomains } from "@/components/portfolio/portfolio-format";
+import { sortSkillsByExperience } from "@/components/portfolio/portfolio-skills";
 
 interface ProfileSectionProps {
   locale: LanguageCode;
   profile: ProfileResponse | null;
+  skills: SkillResponse[];
   failed: boolean;
 }
 
-export function ProfileSection({ locale, profile, failed }: ProfileSectionProps) {
+function hrefWithLang(path: string, lang: LanguageCode): string {
+  if (lang === "en") return path;
+  return `${path}?lang=${lang}`;
+}
+
+function highlightedSkillsForRole(
+  skills: SkillResponse[],
+  roleKey: string,
+): SkillResponse[] {
+  const domains = roleSkillDomains[roleKey];
+  if (!domains) return [];
+
+  const matched = skills.filter(
+    (skill) =>
+      skill.domain &&
+      domains.includes(skill.domain) &&
+      skill.is_featured &&
+      skill.proficiency_level !== "beginner",
+  );
+
+  if (matched.length > 0) {
+    return sortSkillsByExperience(matched).slice(0, 8);
+  }
+
+  return sortSkillsByExperience(
+    skills.filter((skill) => skill.domain && domains.includes(skill.domain)),
+  ).slice(0, 6);
+}
+
+export function ProfileSection({
+  locale,
+  profile,
+  skills,
+  failed,
+}: ProfileSectionProps) {
   const text = messages[locale];
+  const roles = profile?.roles ?? [];
+  const links = profile?.links ?? [];
+  const spokenLanguages = profile?.spoken_languages ?? [];
+  const sortedRoles = [...roles].sort((a, b) => a.order - b.order);
 
   return (
     <section
@@ -33,62 +75,111 @@ export function ProfileSection({ locale, profile, failed }: ProfileSectionProps)
           {profile.content_language !== locale && (
             <p className="fallback-note">{text.englishFallback}</p>
           )}
-          <div className="profile-grid">
-            <div className="profile-copy">
-              {profile.headline && (
-                <p className="profile-headline">{profile.headline}</p>
-              )}
-              <h3 className="profile-name">
-                {profile.display_name ?? text.profileHeading}
-              </h3>
-              {profile.summary && (
-                <p className="lead profile-summary">{profile.summary}</p>
-              )}
-              {profile.links.length > 0 && (
-                <nav className="profile-links" aria-label={text.professionalLinks}>
-                  {profile.links.map((link) => (
-                    <a
-                      key={`${link.link_type}-${link.url}`}
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {link.label}
-                      <span aria-hidden="true"> ↗</span>
-                    </a>
+
+          <div className="profile-panel profile-basics" aria-labelledby="profile-basics-heading">
+            <h3 id="profile-basics-heading" className="profile-panel-title">
+              {text.profileBasicsHeading}
+            </h3>
+            <div className="profile-grid">
+              <div className="profile-copy">
+                <p className="profile-name">{profile.display_name ?? text.profileHeading}</p>
+                {profile.summary ? (
+                  <p className="lead profile-summary">{profile.summary}</p>
+                ) : null}
+                {links.length > 0 ? (
+                  <nav className="profile-links" aria-label={text.professionalLinks}>
+                    {links.map((link) => (
+                      <a
+                        key={`${link.link_type}-${link.url}`}
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {link.label}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    ))}
+                  </nav>
+                ) : null}
+              </div>
+              {profile.profile_picture_url ? (
+                <Image
+                  className="profile-image"
+                  src={profile.profile_picture_url}
+                  alt={profile.display_name ?? ""}
+                  width={180}
+                  height={180}
+                  unoptimized
+                />
+              ) : null}
+            </div>
+            {spokenLanguages.length > 0 ? (
+              <div className="spoken-languages profile-basics-languages">
+                <span className="label">{text.spokenLanguages}</span>
+                <ul className="inline-list">
+                  {spokenLanguages.map((language) => (
+                    <li key={language.language_name}>
+                      {language.language_name}
+                      <span className="muted-detail">
+                        {" "}
+                        /{" "}
+                        {text.proficiency[language.proficiency_level] ??
+                          language.proficiency_level}
+                      </span>
+                    </li>
                   ))}
-                </nav>
-              )}
-            </div>
-            {profile.profile_picture_url && (
-              <Image
-                className="profile-image"
-                src={profile.profile_picture_url}
-                alt={profile.display_name ?? ""}
-                width={180}
-                height={180}
-                unoptimized
-              />
-            )}
+                </ul>
+              </div>
+            ) : null}
           </div>
-          {profile.spoken_languages.length > 0 && (
-            <div className="spoken-languages">
-              <span className="label">{text.spokenLanguages}</span>
-              <ul className="inline-list">
-                {profile.spoken_languages.map((language) => (
-                  <li key={language.language_name}>
-                    {language.language_name}
-                    <span className="muted-detail">
-                      {" "}
-                      /{" "}
-                      {text.proficiency[language.proficiency_level] ??
-                        language.proficiency_level}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+
+          {sortedRoles.length > 0 ? (
+            <div
+              className="profile-panel profile-focus"
+              aria-labelledby="profile-focus-heading"
+            >
+              <h3 id="profile-focus-heading" className="profile-panel-title">
+                {text.profileFocusHeading}
+              </h3>
+              <div className="profile-focus-list">
+                {sortedRoles.map((role) => {
+                  const highlighted = highlightedSkillsForRole(skills, role.key);
+
+                  return (
+                    <article className="profile-focus-card" key={role.key}>
+                      <h4 className="profile-focus-headline">{role.label}</h4>
+                      {role.summary ? (
+                        <p className="lead profile-focus-summary">{role.summary}</p>
+                      ) : null}
+                      {highlighted.length > 0 ? (
+                        <div className="profile-focus-skills">
+                          <span className="label">{text.roleHighlights}</span>
+                          <ul className="inline-list featured-skills">
+                            {highlighted.map((skill) => (
+                              <li key={skill.id}>{skill.display_name}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </article>
+                  );
+                })}
+              </div>
+              {skills.length > 0 ? (
+                <Link className="profile-skills-link" href={hrefWithLang("/skills", locale)}>
+                  {text.viewAllSkills}
+                  <span aria-hidden="true"> →</span>
+                </Link>
+              ) : null}
             </div>
-          )}
+          ) : profile.headline ? (
+            <div className="profile-panel profile-focus">
+              <p className="profile-headline">{profile.headline}</p>
+              {profile.summary ? (
+                <p className="lead profile-summary">{profile.summary}</p>
+              ) : null}
+            </div>
+          ) : null}
         </>
       ) : (
         <p className="empty-state">{text.noProfile}</p>

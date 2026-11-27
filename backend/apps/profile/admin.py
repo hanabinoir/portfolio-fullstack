@@ -3,6 +3,8 @@ from django.contrib import admin
 from .models import (
     Profile,
     ProfileLink,
+    ProfileRole,
+    ProfileRoleTranslation,
     ProfileSpokenLanguage,
     ProfileTranslation,
     SpokenLanguage,
@@ -18,6 +20,16 @@ class ProfileAdmin(admin.ModelAdmin):
     @admin.display(description="Name")
     def get_default_name(self, obj):
         return obj.get_default_name() or str(obj.pk)
+
+
+@admin.register(ProfileRole)
+class ProfileRoleAdmin(admin.ModelAdmin):
+    list_display = ("profile", "key", "order")
+
+
+@admin.register(ProfileRoleTranslation)
+class ProfileRoleTranslationAdmin(admin.ModelAdmin):
+    list_display = ("role", "language_code", "label")
 
 
 @admin.register(ProfileTranslation)
