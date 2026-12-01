@@ -453,13 +453,60 @@ a:focus-visible {
   margin: 0.9rem 0 0;
 }
 
+.profile-aside {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .profile-image {
   width: 8rem;
   height: 8rem;
-  flex: 0 0 auto;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  object-fit: cover;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #050608;
+}
+
+.profile-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.profile-social-links a {
+  display: flex;
+  padding: 0.35rem;
+  border: 1px solid rgba(243, 247, 250, 0.35);
+  border-radius: 3px;
+  background: #e8eef4;
+  line-height: 0;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.profile-social-links a:hover {
+  border-color: var(--color-accent);
+  background: #f3f7fa;
+}
+
+.profile-social-text-link {
+  padding: 0.45rem 0.65rem !important;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.profile-social-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  object-fit: contain;
 }
 
 .featured-skills,

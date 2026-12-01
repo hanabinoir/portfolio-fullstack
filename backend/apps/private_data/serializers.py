@@ -3,6 +3,8 @@ from rest_framework import serializers
 from apps.experiences.models import Employment, Experience, ExperienceTranslation, ExperienceURL
 from apps.organizations.models import Organization
 from apps.private_data.models import PrivateProfile
+from apps.profile.models import Profile, ProfileLink, ProfileTranslation
+from apps.profile.serializers import ProfileSerializer
 from apps.skills.models import Skill, SkillTranslation
 
 
@@ -224,3 +226,84 @@ class AdminSkillSerializer(serializers.Serializer):
                 },
             )
         return instance
+
+
+class AdminProfileLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProfileLink
+        fields = ["id", "link_type", "label", "url", "order"]
+        read_only_fields = ["id"]
+
+
+class AdminProfileSerializer(serializers.Serializer):
+    profile_picture_url = serializers.URLField(required=False, allow_blank=True, allow_null=True)
+    is_active = serializers.BooleanField(required=False)
+    display_name = serializers.CharField(required=False, allow_blank=False)
+    headline = serializers.CharField(required=False, allow_blank=True)
+    summary = serializers.CharField(required=False, allow_blank=True)
+    links = serializers.ListField(required=False, child=serializers.DictField())
+
+    def _sync_links(self, profile, links):
+        if links is None:
+            return
+
+        existing = {str(item.pk): item for item in ProfileLink.objects.filter(profile=profile)}
+        retained_ids = set()
+
+        for index, item in enumerate(links):
+            url = (item.get("url") or "").strip()
+            if not url:
+                continue
+
+            link_id = item.get("id")
+            payload = {
+                "link_type": item.get("link_type", "other"),
+                "label": (item.get("label") or "Link").strip(),
+                "url": url,
+                "order": item.get("order", index),
+            }
+
+            if link_id and str(link_id) in existing:
+                link = existing[str(link_id)]
+                for field, value in payload.items():
+                    setattr(link, field, value)
+                link.save()
+                retained_ids.add(str(link_id))
+                continue
+
+            created = ProfileLink.objects.create(profile=profile, **payload)
+            retained_ids.add(str(created.pk))
+
+        for link_id, link in existing.items():
+            if link_id not in retained_ids:
+                link.delete()
+
+    def update(self, instance, validated_data):
+        instance.profile_picture_url = validated_data.get(
+            "profile_picture_url", instance.profile_picture_url
+        )
+        instance.is_active = validated_data.get("is_active", instance.is_active)
+        instance.save()
+
+        translation_updates = {}
+        if "display_name" in validated_data:
+            translation_updates["display_name"] = validated_data["display_name"]
+        if "headline" in validated_data:
+            translation_updates["headline"] = validated_data["headline"]
+        if "summary" in validated_data:
+            translation_updates["summary"] = validated_data["summary"]
+
+        if translation_updates:
+            ProfileTranslation.objects.update_or_create(
+                profile=instance,
+                language_code="en",
+                defaults=translation_updates,
+            )
+
+        if "links" in validated_data:
+            self._sync_links(instance, validated_data["links"])
+
+        return instance
+
+    def to_representation(self, instance):
+        return ProfileSerializer(instance, context=self.context).data

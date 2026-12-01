@@ -3,6 +3,10 @@ import Link from "next/link";
 import type { LanguageCode, ProfileResponse, SkillResponse } from "@/types/api";
 import { messages } from "@/lib/i18n";
 import { roleSkillDomains } from "@/components/portfolio/portfolio-format";
+import {
+  profileLinkIconSrc,
+  sortedProfileLinks,
+} from "@/components/portfolio/profile-links";
 import { sortSkillsByExperience } from "@/components/portfolio/portfolio-skills";
 
 interface ProfileSectionProps {
@@ -11,6 +15,8 @@ interface ProfileSectionProps {
   skills: SkillResponse[];
   failed: boolean;
 }
+
+const PROFILE_AVATAR_SRC = "/images/avatar.png";
 
 function hrefWithLang(path: string, lang: LanguageCode): string {
   if (lang === "en") return path;
@@ -49,7 +55,7 @@ export function ProfileSection({
 }: ProfileSectionProps) {
   const text = messages[locale];
   const roles = profile?.roles ?? [];
-  const links = profile?.links ?? [];
+  const profileLinks = sortedProfileLinks(profile?.links);
   const spokenLanguages = profile?.spoken_languages ?? [];
   const sortedRoles = [...roles].sort((a, b) => a.order - b.order);
 
@@ -86,32 +92,47 @@ export function ProfileSection({
                 {profile.summary ? (
                   <p className="lead profile-summary">{profile.summary}</p>
                 ) : null}
-                {links.length > 0 ? (
-                  <nav className="profile-links" aria-label={text.professionalLinks}>
-                    {links.map((link) => (
-                      <a
-                        key={`${link.link_type}-${link.url}`}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {link.label}
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    ))}
-                  </nav>
-                ) : null}
               </div>
-              {profile.profile_picture_url ? (
+              <div className="profile-aside">
                 <Image
                   className="profile-image"
-                  src={profile.profile_picture_url}
+                  src={PROFILE_AVATAR_SRC}
                   alt={profile.display_name ?? ""}
                   width={180}
                   height={180}
-                  unoptimized
+                  priority
                 />
-              ) : null}
+                {profileLinks.length > 0 ? (
+                  <nav className="profile-social-links" aria-label={text.professionalLinks}>
+                    {profileLinks.map((link) => {
+                      const iconSrc = profileLinkIconSrc(link.link_type);
+
+                      return (
+                        <a
+                          key={link.id ?? `${link.link_type}-${link.url}`}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={link.label}
+                          className={iconSrc ? undefined : "profile-social-text-link"}
+                        >
+                          {iconSrc ? (
+                            <Image
+                              src={iconSrc}
+                              alt=""
+                              width={28}
+                              height={28}
+                              className="profile-social-icon"
+                            />
+                          ) : (
+                            <span>{link.label}</span>
+                          )}
+                        </a>
+                      );
+                    })}
+                  </nav>
+                ) : null}
+              </div>
             </div>
             {spokenLanguages.length > 0 ? (
               <div className="spoken-languages profile-basics-languages">

@@ -13,7 +13,8 @@ from apps.profile.models import (
 class ProfileLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProfileLink
-        fields = ["link_type", "label", "url", "order"]
+        fields = ["id", "link_type", "label", "url", "order"]
+        read_only_fields = ["id"]
 
 
 class ProfileRoleSerializer(serializers.ModelSerializer):

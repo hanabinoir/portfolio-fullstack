@@ -25,7 +25,13 @@ export interface ProfileResponse extends LocalizedContent {
   roles?: ProfileRole[];
   summary: string;
   profile_picture_url: string | null;
-  links: Array<{ label: string; url: string; link_type: string; order: number }>;
+  links: Array<{
+    id?: string;
+    label: string;
+    url: string;
+    link_type: string;
+    order: number;
+  }>;
   spoken_languages: Array<{
     language_name: string;
     proficiency_level: "native" | "business" | "professional" | "conversational";
@@ -93,6 +99,7 @@ export interface AdminPrivateProfileResponse {
 }
 
 export interface AdminProfileLinkInput {
+  id?: string;
   link_type: "website" | "github" | "linkedin" | "portfolio" | "other";
   label: string;
   url: string;
