@@ -12,22 +12,13 @@ This guide covers Neon Postgres for Preview, restoring [backup.sql](../backup.sq
   - Environment: `preview` (for pull request deploys)
 - PostgreSQL client **16+** for restore (`brew install libpq` and add `opt/libpq/bin` to `PATH`)
 
-## Install Neon on the backend (Preview)
+## Neon Postgres for Preview
 
-From a machine where `vercel login` succeeds:
+**Recommended when Marketplace provisioning fails:** follow the step-by-step **[manual Neon + Vercel guide](deployment-vercel-manual.md)** (Neon console → restore `backup.sql` → paste `DATABASE_URL` into Vercel Preview).
 
-```bash
-./scripts/setup-vercel-neon-preview.sh
-```
+**Optional (Marketplace):** from a machine where `vercel login` succeeds, run `./scripts/setup-vercel-neon-preview.sh`. That requires a valid Neon billing plan on your team (CLI may show e.g. `--billing-plan free_v3`, not `free`). If no plan is available, use the manual guide instead.
 
-That script:
-
-1. Accepts Neon marketplace terms on the team
-2. Links `backend/` to a Vercel project
-3. Provisions Neon for **preview** only
-4. Pulls Preview env vars and runs `scripts/restore-backup-to-database.sh`
-
-If the integration sets `POSTGRES_URL` but not `DATABASE_URL`, add `DATABASE_URL` in the Vercel dashboard (Preview) with the same value (append `?sslmode=require` if SSL is required).
+When the integration sets `POSTGRES_URL` but not `DATABASE_URL`, add `DATABASE_URL` in the Vercel dashboard (Preview) with the same value.
 
 ### Manual restore
 

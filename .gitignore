@@ -39,3 +39,4 @@ pnpm-debug.log*
 .vercel
 backend/.env.preview.local
 backend/.env.neon.preview
+.env*

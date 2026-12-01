@@ -1,0 +1,15 @@
+# Use with: docker compose --env-file .env.stg -f compose.yaml -f compose.stg.yaml up
+# Unset a stale shell DATABASE_URL before running if you previously sourced .env.stg.local.
+# Backend uses DATABASE_URL from .env.stg (e.g. Neon), not the local db service.
+services:
+  backend:
+    env_file: !reset
+      - .env.stg
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.development}
+
+  frontend:
+    environment:
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://backend:8000/api/v1}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}

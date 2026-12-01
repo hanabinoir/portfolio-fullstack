@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # One-time: link backend on Vercel, install Neon for Preview, pull DATABASE_URL, restore backup.
+# If Marketplace Neon has no billing plan, use docs/deployment-vercel-manual.md instead.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,20 +13,24 @@ if ! command -v vercel >/dev/null 2>&1; then
 fi
 
 echo "Ensure you are logged in: vercel whoami"
-vercel whoami
+vercel whoami --scope "$TEAM_SLUG"
 
-vercel integration accept-terms neon --yes
+vercel integration accept-terms neon --yes --scope "$TEAM_SLUG"
 
 cd "$ROOT_DIR/backend"
-vercel link --scope "$TEAM_SLUG" --yes
+LINK_ARGS=(--scope "$TEAM_SLUG" --yes)
+if [[ -n "${VERCEL_BACKEND_PROJECT:-}" ]]; then
+  LINK_ARGS+=(--project "$VERCEL_BACKEND_PROJECT")
+fi
+vercel link "${LINK_ARGS[@]}"
 
-vercel integration add neon \
+# integration add has no -y; use global --non-interactive (CLI 68+)
+vercel --scope "$TEAM_SLUG" --non-interactive integration add neon \
   --name "$NEON_NAME" \
-  --billing-plan free \
-  -e preview \
-  -y
+  --billing-plan "${NEON_BILLING_PLAN:-free_v3}" \
+  --environment preview
 
-vercel env pull .env.preview.local --environment=preview --yes
+vercel env pull .env.preview.local --scope "$TEAM_SLUG" --environment=preview --yes
 
 set -a
 # shellcheck disable=SC1091
