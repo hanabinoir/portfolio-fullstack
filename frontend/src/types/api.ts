@@ -29,7 +29,7 @@ export interface ProfileResponse extends LocalizedContent {
     id?: string;
     label: string;
     url: string;
-    link_type: string;
+    link_type: "website" | "github" | "linkedin" | "portfolio" | "other";
     order: number;
   }>;
   spoken_languages: Array<{
