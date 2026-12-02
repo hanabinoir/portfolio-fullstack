@@ -32,15 +32,15 @@ class ProfileRoleSerializer(serializers.ModelSerializer):
     def _translation(self, obj):
         return get_translation_for(obj, self._lang())
 
-    def get_label(self, obj):
+    def get_label(self, obj) -> str:
         translation = self._translation(obj)
         return translation.label if translation else obj.key
 
-    def get_short_label(self, obj):
+    def get_short_label(self, obj) -> str:
         translation = self._translation(obj)
         return translation.short_label if translation else ""
 
-    def get_summary(self, obj):
+    def get_summary(self, obj) -> str:
         translation = self._translation(obj)
         return translation.summary if translation else ""
 
@@ -52,7 +52,7 @@ class ProfileSpokenLanguageSerializer(serializers.ModelSerializer):
         model = ProfileSpokenLanguage
         fields = ["language_name", "proficiency_level", "order"]
 
-    def get_language_name(self, obj):
+    def get_language_name(self, obj) -> str:
         language = obj.spoken_language
         lang = self.context.get("lang", "en")
         translation = (
@@ -92,11 +92,11 @@ class ProfileSerializer(serializers.ModelSerializer):
     def _translation(self, obj):
         return get_translation_for(obj, self._lang())
 
-    def get_display_name(self, obj):
+    def get_display_name(self, obj) -> str | None:
         translation = self._translation(obj)
         return translation.display_name if translation else None
 
-    def get_headline(self, obj):
+    def get_headline(self, obj) -> str:
         roles = list(obj.roles.all())
         if roles:
             lang = self._lang()
@@ -111,11 +111,11 @@ class ProfileSerializer(serializers.ModelSerializer):
         translation = self._translation(obj)
         return translation.headline if translation else ""
 
-    def get_summary(self, obj):
+    def get_summary(self, obj) -> str:
         translation = self._translation(obj)
         return translation.summary if translation else ""
 
-    def get_content_language(self, obj):
+    def get_content_language(self, obj) -> str:
         translation = self._translation(obj)
         return translation.language_code if translation else "en"
 

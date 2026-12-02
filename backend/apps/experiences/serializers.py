@@ -30,7 +30,7 @@ class ExperienceSkillSerializer(serializers.ModelSerializer):
         model = ExperienceSkill
         fields = ["skill_name", "order"]
 
-    def get_skill_name(self, obj):
+    def get_skill_name(self, obj) -> str:
         lang = self.context.get("lang", "en")
         translation = (
             obj.skill.translations.filter(language_code=lang).first()
@@ -80,23 +80,23 @@ class ExperienceSerializer(serializers.ModelSerializer):
     def _translation(self, obj):
         return get_translation_for(obj, self._lang())
 
-    def get_title(self, obj):
+    def get_title(self, obj) -> str:
         translation = self._translation(obj)
         return translation.title if translation else obj.role
 
-    def get_overview(self, obj):
+    def get_overview(self, obj) -> str:
         translation = self._translation(obj)
         return translation.overview if translation else ""
 
-    def get_responsibilities(self, obj):
+    def get_responsibilities(self, obj) -> str:
         translation = self._translation(obj)
         return translation.responsibilities if translation else ""
 
-    def get_contributions(self, obj):
+    def get_contributions(self, obj) -> str | None:
         translation = self._translation(obj)
         return translation.contributions if translation else None
 
-    def get_employer(self, obj):
+    def get_employer(self, obj) -> str:
         lang = self._lang()
         name = obj.employment.employer.name
         translation = (
@@ -105,7 +105,7 @@ class ExperienceSerializer(serializers.ModelSerializer):
         )
         return translation.display_name if translation else name
 
-    def get_client(self, obj):
+    def get_client(self, obj) -> str | None:
         if not obj.employment.client:
             return None
         lang = self._lang()
@@ -116,7 +116,7 @@ class ExperienceSerializer(serializers.ModelSerializer):
         )
         return translation.display_name if translation else name
 
-    def get_content_language(self, obj):
+    def get_content_language(self, obj) -> str:
         translation = self._translation(obj)
         return translation.language_code if translation else "en"
 

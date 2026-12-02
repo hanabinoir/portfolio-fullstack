@@ -19,11 +19,11 @@ class OrganizationSerializer(serializers.ModelSerializer):
     def _translation(self, obj):
         return get_translation_for(obj, self._lang())
 
-    def get_display_name(self, obj):
+    def get_display_name(self, obj) -> str:
         translation = self._translation(obj)
         return translation.display_name if translation else obj.name
 
-    def get_content_language(self, obj):
+    def get_content_language(self, obj) -> str:
         translation = self._translation(obj)
         return translation.language_code if translation else "en"
 
