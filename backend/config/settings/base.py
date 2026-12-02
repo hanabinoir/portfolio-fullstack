@@ -53,6 +53,7 @@ TEMPLATES = [{
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
+# Prefer Vercel/Neon integration vars; a manually set DATABASE_URL can go stale after integration sync.
 database_url = os.getenv("DATABASE_URL", "")
 if "******" in database_url or "replace-me" in database_url.lower():
     database_url = ""

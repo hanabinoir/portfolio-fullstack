@@ -14,6 +14,9 @@ const emptySkill: AdminSkillFormData = {
   name: "",
   slug: "",
   category: "language",
+  domain: "frontend",
+  proficiency_level: "intermediate",
+  experience_source: "professional",
   display_name: "",
   description: "",
   duration_months: 0,
@@ -46,6 +49,9 @@ export default function AdminSkillsPage() {
       name: item.name,
       slug: item.slug,
       category: item.category,
+      domain: item.domain ?? emptySkill.domain,
+      proficiency_level: item.proficiency_level ?? emptySkill.proficiency_level,
+      experience_source: item.experience_source ?? emptySkill.experience_source,
       display_name: item.display_name,
       description: item.description,
       duration_months: item.duration_months ?? 0,
@@ -122,6 +128,34 @@ export default function AdminSkillsPage() {
                 <option value="cloud">Cloud</option>
                 <option value="database">Database</option>
                 <option value="other">Other</option>
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: 8 }}>
+              <span>Domain</span>
+              <select value={form.domain} onChange={(event) => handleField("domain", event.target.value)} style={inputStyle}>
+                <option value="ios">iOS</option>
+                <option value="android">Android</option>
+                <option value="frontend">Frontend</option>
+                <option value="backend">Backend</option>
+                <option value="cross_platform">Cross-platform</option>
+              </select>
+            </label>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
+            <label style={{ display: "grid", gap: 8 }}>
+              <span>Proficiency</span>
+              <select value={form.proficiency_level} onChange={(event) => handleField("proficiency_level", event.target.value)} style={inputStyle}>
+                <option value="beginner">Beginner / Learning</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="expert">Expert</option>
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: 8 }}>
+              <span>Experience source</span>
+              <select value={form.experience_source} onChange={(event) => handleField("experience_source", event.target.value)} style={inputStyle}>
+                <option value="professional">Professional</option>
+                <option value="non_professional">Non-professional</option>
               </select>
             </label>
           </div>

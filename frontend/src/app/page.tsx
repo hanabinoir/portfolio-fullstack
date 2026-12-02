@@ -1,36 +1,10 @@
-import Portfolio from "./portfolio";
-import { apiGet } from "@/lib/api";
-import type {
-  ExperienceResponse,
-  LanguageCode,
-  ProfileResponse,
-  SkillResponse,
-} from "@/types/api";
+import { PortfolioShell } from "@/components/portfolio/portfolio-shell";
+import { ProfileSection } from "@/components/portfolio/profile-section";
+import { loadPublicList } from "@/lib/load-public-list";
+import type { ProfileResponse, SkillResponse } from "@/types/api";
 import { isLanguageCode } from "@/lib/i18n";
 
-type SearchParams = Promise<{
-  lang?: string;
-  section?: string;
-}>;
-
-type ListResponse<T> = T[] | { results: T[] };
-
-interface LoadedList<T> {
-  items: T[];
-  failed: boolean;
-}
-
-async function loadList<T>(path: string, lang: LanguageCode): Promise<LoadedList<T>> {
-  try {
-    const response = await apiGet<ListResponse<T>>(path, lang);
-    return {
-      items: Array.isArray(response) ? response : response.results,
-      failed: false,
-    };
-  } catch {
-    return { items: [], failed: true };
-  }
-}
+type SearchParams = Promise<{ lang?: string }>;
 
 export default async function HomePage({
   searchParams,
@@ -39,29 +13,20 @@ export default async function HomePage({
 }) {
   const params = await searchParams;
   const locale = isLanguageCode(params.lang) ? params.lang : "en";
-  const activeSection =
-    params.section === "experiences" || params.section === "skills"
-      ? params.section
-      : "profile";
 
-  const [profile, experiences, skills] = await Promise.all([
-    loadList<ProfileResponse>("profile/", locale),
-    loadList<ExperienceResponse>("experiences/", locale),
-    loadList<SkillResponse>("skills/", locale),
+  const [profile, skills] = await Promise.all([
+    loadPublicList<ProfileResponse>("profile/", locale),
+    loadPublicList<SkillResponse>("skills/", locale),
   ]);
 
   return (
-    <Portfolio
-      locale={locale}
-      activeSection={activeSection}
-      profile={profile.items[0] ?? null}
-      experiences={experiences.items}
-      skills={skills.items}
-      failed={{
-        profile: profile.failed,
-        experiences: experiences.failed,
-        skills: skills.failed,
-      }}
-    />
+    <PortfolioShell locale={locale}>
+      <ProfileSection
+        locale={locale}
+        profile={profile.items[0] ?? null}
+        skills={skills.items}
+        failed={profile.failed}
+      />
+    </PortfolioShell>
   );
 }

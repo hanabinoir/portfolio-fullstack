@@ -8,13 +8,30 @@ export interface LocalizedContent {
   content_language: LanguageCode;
 }
 
+export type ProfileRoleKey = "mobile" | "web";
+
+export interface ProfileRole {
+  key: ProfileRoleKey | string;
+  label: string;
+  short_label: string;
+  summary?: string;
+  order: number;
+}
+
 export interface ProfileResponse extends LocalizedContent {
   id: string;
   display_name: string;
   headline: string;
+  roles?: ProfileRole[];
   summary: string;
   profile_picture_url: string | null;
-  links: Array<{ label: string; url: string; link_type: string; order: number }>;
+  links: Array<{
+    id?: string;
+    label: string;
+    url: string;
+    link_type: "website" | "github" | "linkedin" | "portfolio" | "other";
+    order: number;
+  }>;
   spoken_languages: Array<{
     language_name: string;
     proficiency_level: "native" | "business" | "professional" | "conversational";
@@ -38,11 +55,25 @@ export interface ExperienceResponse extends LocalizedContent {
   skills: Array<{ skill_name: string; order: number }>;
 }
 
+export type SkillDomain =
+  | "ios"
+  | "android"
+  | "frontend"
+  | "backend"
+  | "cross_platform";
+
+export type SkillProficiency = "beginner" | "intermediate" | "expert";
+
+export type SkillExperienceSource = "professional" | "non_professional";
+
 export interface SkillResponse extends LocalizedContent {
   id: string;
   name: string;
   slug: string;
   category: string;
+  domain?: SkillDomain;
+  proficiency_level?: SkillProficiency;
+  experience_source?: SkillExperienceSource;
   display_name: string;
   description: string;
   duration_months: number | null;
@@ -68,6 +99,7 @@ export interface AdminPrivateProfileResponse {
 }
 
 export interface AdminProfileLinkInput {
+  id?: string;
   link_type: "website" | "github" | "linkedin" | "portfolio" | "other";
   label: string;
   url: string;
@@ -115,6 +147,9 @@ export interface AdminSkillFormData {
   name: string;
   slug: string;
   category: string;
+  domain: SkillDomain;
+  proficiency_level: SkillProficiency;
+  experience_source: SkillExperienceSource;
   display_name: string;
   description: string;
   duration_months: number | null;
