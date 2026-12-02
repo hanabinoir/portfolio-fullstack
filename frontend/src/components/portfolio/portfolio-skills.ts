@@ -1,4 +1,8 @@
 import type { SkillProficiency, SkillResponse } from "@/types/api";
+import {
+  resolveSkillDomain,
+  roleSkillDomains,
+} from "@/components/portfolio/portfolio-format";
 
 const proficiencyRank: Record<SkillProficiency, number> = {
   expert: 3,
@@ -33,6 +37,25 @@ export function compareSkillsByExperience(
 
 export function sortSkillsByExperience(skills: SkillResponse[]): SkillResponse[] {
   return [...skills].sort(compareSkillsByExperience);
+}
+
+export function intermediateSkillsForHeadline(
+  skills: SkillResponse[],
+  headlineKey: string,
+): SkillResponse[] {
+  const domains = roleSkillDomains[headlineKey];
+  if (!domains) return [];
+
+  const matched = skills.filter((skill) => {
+    const domain = resolveSkillDomain(skill);
+    return (
+      domain != null &&
+      domains.includes(domain) &&
+      (skill.proficiency_level ?? "intermediate") === "intermediate"
+    );
+  });
+
+  return sortSkillsByExperience(matched).slice(0, 10);
 }
 
 export function partitionSkillsByExperience(skills: SkillResponse[]): {

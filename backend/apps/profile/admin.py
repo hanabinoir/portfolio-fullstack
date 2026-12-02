@@ -1,6 +1,15 @@
 from django.contrib import admin
 
-from .models import Profile, ProfileLink, ProfileSpokenLanguage, ProfileTranslation, SpokenLanguage, SpokenLanguageTranslation
+from .models import (
+    Profile,
+    ProfileHeadline,
+    ProfileHeadlineTranslation,
+    ProfileLink,
+    ProfileSpokenLanguage,
+    ProfileTranslation,
+    SpokenLanguage,
+    SpokenLanguageTranslation,
+)
 
 
 @admin.register(Profile)
@@ -16,6 +25,17 @@ class ProfileAdmin(admin.ModelAdmin):
 @admin.register(ProfileTranslation)
 class ProfileTranslationAdmin(admin.ModelAdmin):
     list_display = ("profile", "language_code", "display_name")
+    list_filter = ("language_code",)
+
+
+@admin.register(ProfileHeadline)
+class ProfileHeadlineAdmin(admin.ModelAdmin):
+    list_display = ("profile", "key", "order")
+
+
+@admin.register(ProfileHeadlineTranslation)
+class ProfileHeadlineTranslationAdmin(admin.ModelAdmin):
+    list_display = ("headline", "language_code", "label")
     list_filter = ("language_code",)
 
 

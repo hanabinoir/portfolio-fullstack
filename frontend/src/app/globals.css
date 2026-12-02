@@ -361,19 +361,6 @@ a:focus-visible {
   margin: 0.65rem 0 0;
 }
 
-.profile-focus-skills {
-  margin-top: 0.85rem;
-}
-
-.profile-focus-skills .label {
-  display: block;
-  margin-bottom: 0.45rem;
-}
-
-.profile-basics-languages {
-  margin-top: 1.15rem;
-}
-
 .profile-grid {
   display: flex;
   align-items: flex-start;
@@ -415,16 +402,6 @@ a:focus-visible {
 
 .role-highlight-heading {
   margin-bottom: 0.45rem;
-}
-
-.profile-skills-link {
-  color: var(--color-accent);
-  font-size: 0.78rem;
-  text-decoration: none;
-}
-
-.profile-skills-link:hover {
-  text-decoration: underline;
 }
 
 .profile-name {

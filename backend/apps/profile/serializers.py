@@ -1,13 +1,49 @@
 from rest_framework import serializers
 
 from apps.common.translation import get_requested_language, get_translation_for
-from apps.profile.models import Profile, ProfileLink, ProfileSpokenLanguage, ProfileTranslation, SpokenLanguage
+from apps.profile.models import (
+    Profile,
+    ProfileHeadline,
+    ProfileLink,
+    ProfileSpokenLanguage,
+    ProfileTranslation,
+    SpokenLanguage,
+)
 
 
 class ProfileLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProfileLink
-        fields = ["link_type", "label", "url", "order"]
+        fields = ["id", "link_type", "label", "url", "order"]
+        read_only_fields = ["id"]
+
+
+class ProfileHeadlineSerializer(serializers.ModelSerializer):
+    label = serializers.SerializerMethodField()
+    short_label = serializers.SerializerMethodField()
+    summary = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ProfileHeadline
+        fields = ["key", "label", "short_label", "summary", "order"]
+
+    def _lang(self):
+        return get_requested_language(self.context.get("request"), self.context.get("lang"), "en")
+
+    def _translation(self, obj):
+        return get_translation_for(obj, self._lang())
+
+    def get_label(self, obj) -> str:
+        translation = self._translation(obj)
+        return translation.label if translation else obj.key
+
+    def get_short_label(self, obj) -> str:
+        translation = self._translation(obj)
+        return translation.short_label if translation else ""
+
+    def get_summary(self, obj) -> str:
+        translation = self._translation(obj)
+        return translation.summary if translation else ""
 
 
 class ProfileSpokenLanguageSerializer(serializers.ModelSerializer):
@@ -17,10 +53,13 @@ class ProfileSpokenLanguageSerializer(serializers.ModelSerializer):
         model = ProfileSpokenLanguage
         fields = ["language_name", "proficiency_level", "order"]
 
-    def get_language_name(self, obj):
+    def get_language_name(self, obj) -> str:
         language = obj.spoken_language
         lang = self.context.get("lang", "en")
-        translation = language.translations.filter(language_code=lang).first() or language.translations.filter(language_code="en").first()
+        translation = (
+            language.translations.filter(language_code=lang).first()
+            or language.translations.filter(language_code="en").first()
+        )
         return translation.label if translation else language.canonical_name
 
 
@@ -29,12 +68,24 @@ class ProfileSerializer(serializers.ModelSerializer):
     headline = serializers.SerializerMethodField()
     summary = serializers.SerializerMethodField()
     links = ProfileLinkSerializer(many=True, read_only=True)
+    headlines = ProfileHeadlineSerializer(many=True, read_only=True)
     spoken_languages = ProfileSpokenLanguageSerializer(many=True, read_only=True)
     content_language = serializers.SerializerMethodField()
 
     class Meta:
         model = Profile
-        fields = ["id", "profile_picture_url", "is_active", "display_name", "headline", "summary", "links", "spoken_languages", "content_language"]
+        fields = [
+            "id",
+            "profile_picture_url",
+            "is_active",
+            "display_name",
+            "headline",
+            "summary",
+            "headlines",
+            "links",
+            "spoken_languages",
+            "content_language",
+        ]
 
     def _lang(self):
         return get_requested_language(self.context.get("request"), self.context.get("lang"), "en")
@@ -42,19 +93,28 @@ class ProfileSerializer(serializers.ModelSerializer):
     def _translation(self, obj):
         return get_translation_for(obj, self._lang())
 
-    def get_display_name(self, obj):
+    def get_display_name(self, obj) -> str | None:
         translation = self._translation(obj)
         return translation.display_name if translation else None
 
-    def get_headline(self, obj):
-        translation = self._translation(obj)
-        return translation.headline if translation else ""
+    def get_headline(self, obj) -> str:
+        headlines = list(obj.headlines.all())
+        if headlines:
+            lang = self._lang()
+            labels = []
+            for item in sorted(headlines, key=lambda headline: (headline.order, headline.key)):
+                headline_translation = get_translation_for(item, lang)
+                if headline_translation and headline_translation.label:
+                    labels.append(headline_translation.label)
+            if labels:
+                return " · ".join(labels)
+        return ""
 
-    def get_summary(self, obj):
+    def get_summary(self, obj) -> str:
         translation = self._translation(obj)
         return translation.summary if translation else ""
 
-    def get_content_language(self, obj):
+    def get_content_language(self, obj) -> str:
         translation = self._translation(obj)
         return translation.language_code if translation else "en"
 
@@ -62,4 +122,4 @@ class ProfileSerializer(serializers.ModelSerializer):
 class ProfileTranslationSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProfileTranslation
-        fields = ["language_code", "display_name", "headline", "summary"]
+        fields = ["language_code", "display_name", "summary"]

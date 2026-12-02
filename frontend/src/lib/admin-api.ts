@@ -292,7 +292,6 @@ export async function saveAdminProfile(
     {
       ...demoPublicProfile,
       display_name: payload.display_name ?? demoPublicProfile.display_name,
-      headline: payload.headline ?? demoPublicProfile.headline,
       summary: payload.summary ?? demoPublicProfile.summary,
       profile_picture_url:
         payload.profile_picture_url ?? demoPublicProfile.profile_picture_url,

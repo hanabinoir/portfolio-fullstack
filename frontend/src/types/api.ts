@@ -8,10 +8,10 @@ export interface LocalizedContent {
   content_language: LanguageCode;
 }
 
-export type ProfileRoleKey = "mobile" | "web";
+export type ProfileHeadlineKey = "mobile" | "web";
 
-export interface ProfileRole {
-  key: ProfileRoleKey | string;
+export interface ProfileHeadline {
+  key: ProfileHeadlineKey | string;
   label: string;
   short_label: string;
   summary?: string;
@@ -22,7 +22,7 @@ export interface ProfileResponse extends LocalizedContent {
   id: string;
   display_name: string;
   headline: string;
-  roles?: ProfileRole[];
+  headlines?: ProfileHeadline[];
   summary: string;
   profile_picture_url: string | null;
   links: Array<{
@@ -116,7 +116,6 @@ export interface AdminProfileFormData {
   profile_picture_url: string | null;
   is_active: boolean;
   display_name: string;
-  headline: string;
   summary: string;
   address?: string;
   phone_number?: string;

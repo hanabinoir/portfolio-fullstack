@@ -18,11 +18,50 @@ class Profile(UUIDModel):
         return translation.display_name if translation else None
 
 
+class ProfileHeadline(UUIDModel):
+    HEADLINE_KEY_CHOICES = [
+        ("mobile", "Mobile"),
+        ("web", "Web"),
+    ]
+
+    profile = models.ForeignKey(Profile, related_name="headlines", on_delete=models.CASCADE)
+    key = models.CharField(max_length=32, choices=HEADLINE_KEY_CHOICES)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "key"]
+        constraints = [
+            models.UniqueConstraint(fields=["profile", "key"], name="unique_profile_headline_key"),
+        ]
+
+    def __str__(self):
+        return f"{self.profile_id} / {self.key}"
+
+
+class ProfileHeadlineTranslation(UUIDModel):
+    headline = models.ForeignKey(ProfileHeadline, related_name="translations", on_delete=models.CASCADE)
+    language_code = models.CharField(max_length=10, choices=LANGUAGE_CODE_CHOICES, default="en")
+    label = models.CharField(max_length=120)
+    short_label = models.CharField(max_length=60, blank=True)
+    summary = models.TextField(blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["headline", "language_code"],
+                name="unique_profile_headline_language",
+            ),
+        ]
+        ordering = ["language_code"]
+
+    def __str__(self):
+        return f"{self.headline_id} / {self.language_code}"
+
+
 class ProfileTranslation(UUIDModel):
     profile = models.ForeignKey(Profile, related_name="translations", on_delete=models.CASCADE)
     language_code = models.CharField(max_length=10, choices=LANGUAGE_CODE_CHOICES, default="en")
     display_name = models.CharField(max_length=200)
-    headline = models.CharField(max_length=250, blank=True)
     summary = models.TextField(blank=True)
 
     class Meta:

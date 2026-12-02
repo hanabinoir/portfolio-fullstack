@@ -24,6 +24,57 @@ export const roleSkillDomains: Record<string, SkillDomain[]> = {
   web: ["frontend", "backend", "cross_platform"],
 };
 
+/** API skills omit domain until the backend exposes it; map known slugs from seed data. */
+export const skillSlugDomains: Record<string, SkillDomain> = {
+  "android-studio": "android",
+  android: "android",
+  avfoundation: "ios",
+  "aws-ecr": "backend",
+  aspnet: "backend",
+  c: "backend",
+  dagger: "android",
+  datagramsocket: "android",
+  docker: "backend",
+  expressjs: "backend",
+  "firebase-crashlytics": "backend",
+  gitlab: "backend",
+  hilt: "android",
+  html: "frontend",
+  iis: "backend",
+  ios: "ios",
+  java: "backend",
+  javascript: "frontend",
+  "jetpack-compose": "android",
+  kotlin: "android",
+  laravel: "backend",
+  mysql: "backend",
+  "objective-c": "ios",
+  php: "backend",
+  reactjs: "frontend",
+  redis: "backend",
+  retrofit: "android",
+  rxswift: "ios",
+  sass: "frontend",
+  sql: "backend",
+  swagger: "backend",
+  swift: "ios",
+  swiftui: "ios",
+  "text-to-speech": "ios",
+  uikit: "ios",
+  vuejs: "frontend",
+  "wear-os": "android",
+  websocket: "frontend",
+  wkwebview: "ios",
+  xcode: "ios",
+};
+
+export function resolveSkillDomain(skill: {
+  domain?: SkillDomain;
+  slug: string;
+}): SkillDomain | undefined {
+  return skill.domain ?? skillSlugDomains[skill.slug];
+}
+
 export const skillDomainLabels: Record<LanguageCode, Record<SkillDomain, string>> =
   {
     en: {

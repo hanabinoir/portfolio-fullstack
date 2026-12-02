@@ -2,6 +2,7 @@ import type { LanguageCode, SkillResponse } from "@/types/api";
 import { messages } from "@/lib/i18n";
 import {
   formatDuration,
+  resolveSkillDomain,
   skillCategoryLabels,
   skillDomainLabels,
   skillDomainOrder,
@@ -23,7 +24,8 @@ function groupByDomainAndKind(skills: SkillResponse[]) {
   const grouped: Record<string, Record<string, SkillResponse[]>> = {};
 
   for (const skill of skills) {
-    const domain = skill.domain ?? "frontend";
+    const domain = resolveSkillDomain(skill);
+    if (!domain) continue;
     const kind = skill.category ?? "other";
     grouped[domain] ??= {};
     grouped[domain][kind] ??= [];
@@ -64,7 +66,6 @@ function SkillRow({
             · {text.englishFallback}
           </span>
         )}
-        {skill.description && <p>{skill.description}</p>}
       </div>
       <div className="skill-meta">
         <span className="skill-level">{proficiencyLabel}</span>
