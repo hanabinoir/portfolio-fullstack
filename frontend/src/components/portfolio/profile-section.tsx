@@ -1,13 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { LanguageCode, ProfileResponse, SkillResponse } from "@/types/api";
 import { messages } from "@/lib/i18n";
-import { roleSkillDomains } from "@/components/portfolio/portfolio-format";
 import {
   profileLinkIconSrc,
   sortedProfileLinks,
 } from "@/components/portfolio/profile-links";
-import { sortSkillsByExperience } from "@/components/portfolio/portfolio-skills";
+import { intermediateSkillsForHeadline } from "@/components/portfolio/portfolio-skills";
 
 interface ProfileSectionProps {
   locale: LanguageCode;
@@ -17,35 +15,6 @@ interface ProfileSectionProps {
 }
 
 const PROFILE_AVATAR_SRC = "/images/avatar.png";
-
-function hrefWithLang(path: string, lang: LanguageCode): string {
-  if (lang === "en") return path;
-  return `${path}?lang=${lang}`;
-}
-
-function highlightedSkillsForRole(
-  skills: SkillResponse[],
-  roleKey: string,
-): SkillResponse[] {
-  const domains = roleSkillDomains[roleKey];
-  if (!domains) return [];
-
-  const matched = skills.filter(
-    (skill) =>
-      skill.domain &&
-      domains.includes(skill.domain) &&
-      skill.is_featured &&
-      skill.proficiency_level !== "beginner",
-  );
-
-  if (matched.length > 0) {
-    return sortSkillsByExperience(matched).slice(0, 8);
-  }
-
-  return sortSkillsByExperience(
-    skills.filter((skill) => skill.domain && domains.includes(skill.domain)),
-  ).slice(0, 6);
-}
 
 export function ProfileSection({
   locale,
@@ -134,25 +103,31 @@ export function ProfileSection({
                 ) : null}
               </div>
             </div>
-            {spokenLanguages.length > 0 ? (
-              <div className="spoken-languages profile-basics-languages">
-                <span className="label">{text.spokenLanguages}</span>
-                <ul className="inline-list">
-                  {spokenLanguages.map((language) => (
-                    <li key={language.language_name}>
-                      {language.language_name}
-                      <span className="muted-detail">
-                        {" "}
-                        /{" "}
-                        {text.proficiency[language.proficiency_level] ??
-                          language.proficiency_level}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
           </div>
+
+          {spokenLanguages.length > 0 ? (
+            <div
+              className="profile-panel profile-languages"
+              aria-labelledby="profile-languages-heading"
+            >
+              <h3 id="profile-languages-heading" className="profile-panel-title">
+                {text.spokenLanguages}
+              </h3>
+              <ul className="inline-list spoken-languages">
+                {spokenLanguages.map((language) => (
+                  <li key={language.language_name}>
+                    {language.language_name}
+                    <span className="muted-detail">
+                      {" "}
+                      /{" "}
+                      {text.proficiency[language.proficiency_level] ??
+                        language.proficiency_level}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {sortedHeadlines.length > 0 ? (
             <div
@@ -160,11 +135,14 @@ export function ProfileSection({
               aria-labelledby="profile-focus-heading"
             >
               <h3 id="profile-focus-heading" className="profile-panel-title">
-                {text.profileFocusHeading}
+                {text.profileHealinesHeading}
               </h3>
               <div className="profile-focus-list">
                 {sortedHeadlines.map((headline) => {
-                  const highlighted = highlightedSkillsForRole(skills, headline.key);
+                  const headlineSkills = intermediateSkillsForHeadline(
+                    skills,
+                    headline.key,
+                  );
 
                   return (
                     <article className="profile-focus-card" key={headline.key}>
@@ -172,26 +150,17 @@ export function ProfileSection({
                       {headline.summary ? (
                         <p className="lead profile-focus-summary">{headline.summary}</p>
                       ) : null}
-                      {highlighted.length > 0 ? (
-                        <div className="profile-focus-skills">
-                          <span className="label">{text.roleHighlights}</span>
-                          <ul className="inline-list featured-skills">
-                            {highlighted.map((skill) => (
-                              <li key={skill.id}>{skill.display_name}</li>
-                            ))}
-                          </ul>
-                        </div>
+                      {headlineSkills.length > 0 ? (
+                        <ul className="inline-list experience-skills">
+                          {headlineSkills.map((skill) => (
+                            <li key={skill.id}>{skill.display_name}</li>
+                          ))}
+                        </ul>
                       ) : null}
                     </article>
                   );
                 })}
               </div>
-              {skills.length > 0 ? (
-                <Link className="profile-skills-link" href={hrefWithLang("/skills", locale)}>
-                  {text.viewAllSkills}
-                  <span aria-hidden="true"> →</span>
-                </Link>
-              ) : null}
             </div>
           ) : null}
         </>
