@@ -20,6 +20,7 @@ staticfiles/
 media/
 
 # Node / Next.js
+.vercel/
 node_modules/
 .next/
 out/
