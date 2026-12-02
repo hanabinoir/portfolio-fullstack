@@ -21,7 +21,6 @@ const emptyForm: AdminProfileFormData = {
   profile_picture_url: "",
   is_active: true,
   display_name: "Your Name",
-  headline: "Senior product engineer",
   summary: "I build reliable software for product teams and design systems.",
   links: [
     {
@@ -70,7 +69,6 @@ export default function AdminProfilePage() {
             profile_picture_url: profile.profile_picture_url ?? "",
             is_active: true,
             display_name: profile.display_name ?? current.display_name,
-            headline: profile.headline ?? current.headline,
             summary: profile.summary ?? current.summary,
             links:
               profile.links.length > 0
@@ -194,7 +192,6 @@ export default function AdminProfilePage() {
           profile_picture_url: form.profile_picture_url,
           is_active: form.is_active,
           display_name: form.display_name,
-          headline: form.headline,
           summary: form.summary,
           links: form.links,
         }),
@@ -210,7 +207,6 @@ export default function AdminProfilePage() {
       setForm((current) => ({
         ...current,
         display_name: savedProfile.display_name,
-        headline: savedProfile.headline,
         summary: savedProfile.summary,
         profile_picture_url: savedProfile.profile_picture_url,
         links: savedProfile.links.map((link) => ({
@@ -261,15 +257,6 @@ export default function AdminProfilePage() {
             />
           </label>
         </div>
-
-        <label style={{ display: "grid", gap: 8 }}>
-          <span>Headline</span>
-          <input
-            value={form.headline}
-            onChange={(event) => handleField("headline", event.target.value)}
-            style={inputStyle}
-          />
-        </label>
 
         <label style={{ display: "grid", gap: 8 }}>
           <span>Summary</span>

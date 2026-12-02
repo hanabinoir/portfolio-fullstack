@@ -6,7 +6,12 @@ from apps.profile.serializers import ProfileSerializer
 
 
 class ProfileViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Profile.objects.filter(is_active=True).prefetch_related("translations", "links", "spoken_languages__spoken_language__translations")
+    queryset = Profile.objects.filter(is_active=True).prefetch_related(
+        "translations",
+        "headlines__translations",
+        "links",
+        "spoken_languages__spoken_language__translations",
+    )
     serializer_class = ProfileSerializer
     permission_classes = [AllowAny]
 

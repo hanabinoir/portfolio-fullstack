@@ -54,10 +54,10 @@ export function ProfileSection({
   failed,
 }: ProfileSectionProps) {
   const text = messages[locale];
-  const roles = profile?.roles ?? [];
+  const headlines = profile?.headlines ?? [];
   const profileLinks = sortedProfileLinks(profile?.links);
   const spokenLanguages = profile?.spoken_languages ?? [];
-  const sortedRoles = [...roles].sort((a, b) => a.order - b.order);
+  const sortedHeadlines = [...headlines].sort((a, b) => a.order - b.order);
 
   return (
     <section
@@ -154,7 +154,7 @@ export function ProfileSection({
             ) : null}
           </div>
 
-          {sortedRoles.length > 0 ? (
+          {sortedHeadlines.length > 0 ? (
             <div
               className="profile-panel profile-focus"
               aria-labelledby="profile-focus-heading"
@@ -163,14 +163,14 @@ export function ProfileSection({
                 {text.profileFocusHeading}
               </h3>
               <div className="profile-focus-list">
-                {sortedRoles.map((role) => {
-                  const highlighted = highlightedSkillsForRole(skills, role.key);
+                {sortedHeadlines.map((headline) => {
+                  const highlighted = highlightedSkillsForRole(skills, headline.key);
 
                   return (
-                    <article className="profile-focus-card" key={role.key}>
-                      <h4 className="profile-focus-headline">{role.label}</h4>
-                      {role.summary ? (
-                        <p className="lead profile-focus-summary">{role.summary}</p>
+                    <article className="profile-focus-card" key={headline.key}>
+                      <h4 className="profile-focus-headline">{headline.label}</h4>
+                      {headline.summary ? (
+                        <p className="lead profile-focus-summary">{headline.summary}</p>
                       ) : null}
                       {highlighted.length > 0 ? (
                         <div className="profile-focus-skills">
@@ -191,13 +191,6 @@ export function ProfileSection({
                   {text.viewAllSkills}
                   <span aria-hidden="true"> →</span>
                 </Link>
-              ) : null}
-            </div>
-          ) : profile.headline ? (
-            <div className="profile-panel profile-focus">
-              <p className="profile-headline">{profile.headline}</p>
-              {profile.summary ? (
-                <p className="lead profile-summary">{profile.summary}</p>
               ) : null}
             </div>
           ) : null}
