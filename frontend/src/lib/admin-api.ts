@@ -1,6 +1,9 @@
+import { sortExperiencesByRecency } from "@/lib/experience-sort";
+import { toApiLanguage, withAdminLang } from "@/lib/language-code";
 import type {
   AdminApiError,
   AdminExperienceFormData,
+  LanguageCode,
   AdminPrivateProfileResponse,
   AdminProfileFormData,
   AdminProfileLinkInput,
@@ -49,15 +52,76 @@ async function readCsrfToken(): Promise<string> {
   return getCookie("csrftoken") ?? "";
 }
 
+function formatApiErrorMessage(payload: unknown, status: number): string {
+  if (!payload || typeof payload !== "object") {
+    return `Request failed with status ${status}`;
+  }
+
+  const record = payload as Record<string, unknown>;
+  if (typeof record.detail === "string") {
+    return record.detail;
+  }
+  if (typeof record.message === "string") {
+    return record.message;
+  }
+
+  const fieldMessages: string[] = [];
+  for (const [field, value] of Object.entries(record)) {
+    if (field === "detail" || field === "message" || field === "field_errors") {
+      continue;
+    }
+    if (Array.isArray(value)) {
+      fieldMessages.push(`${field}: ${value.map(String).join(" ")}`);
+    } else if (typeof value === "string") {
+      fieldMessages.push(`${field}: ${value}`);
+    }
+  }
+
+  return fieldMessages.length > 0
+    ? fieldMessages.join("; ")
+    : `Request failed with status ${status}`;
+}
+
 function toErrorPayload(response: Response): Promise<AdminApiError> {
   return response.json().then((payload) => ({
     code: "api_error",
-    message:
-      payload?.detail ??
-      payload?.message ??
-      `Request failed with status ${response.status}`,
+    message: formatApiErrorMessage(payload, response.status),
     field_errors: payload?.field_errors,
   })) as Promise<AdminApiError>;
+}
+
+export function slugifyExperienceText(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function prepareAdminExperiencePayload(
+  payload: AdminExperienceFormData,
+): AdminExperienceFormData {
+  const role = payload.role.trim();
+  const title = payload.title.trim();
+  const slug =
+    payload.slug.trim() ||
+    slugifyExperienceText(role) ||
+    slugifyExperienceText(title);
+
+  if (!slug) {
+    throw new Error(
+      "Unable to derive a slug. Add a role or title so this experience can be saved.",
+    );
+  }
+
+  return {
+    ...payload,
+    slug,
+    role,
+    title,
+    employer: payload.employer.trim(),
+    client: payload.client?.trim() ? payload.client.trim() : null,
+  };
 }
 
 async function requestJson<T>(
@@ -68,15 +132,18 @@ async function requestJson<T>(
   const baseUrl = getBaseUrl().replace(/\/$/, "");
   const url = new URL(`${baseUrl}/${path.replace(/^\//, "")}`);
 
+  let receivedResponse = false;
+
   try {
     const response = await fetch(url, {
+      ...init,
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
         ...(init.headers ?? {}),
       },
-      ...init,
     });
+    receivedResponse = true;
 
     if (!response.ok) {
       const error = await toErrorPayload(response);
@@ -85,22 +152,18 @@ async function requestJson<T>(
 
     const contentType = response.headers.get("content-type") ?? "";
     if (!contentType.includes("application/json")) {
-      return (fallback as T) ?? (undefined as T);
+      return (fallback as T) ?? (true as unknown as T);
     }
 
     return (await response.json()) as T;
   } catch (error) {
-    if (fallback !== undefined) {
+    if (!receivedResponse && fallback !== undefined) {
       return fallback;
     }
 
-    const apiError: AdminApiError = {
-      code: "request_failed",
-      message:
-        error instanceof Error ? error.message : "Unknown API error",
-    };
-
-    throw new Error(apiError.message);
+    throw new Error(
+      error instanceof Error ? error.message : "Unknown API error",
+    );
   }
 }
 
@@ -366,38 +429,61 @@ export async function deleteAdminProfileLink(id: string): Promise<boolean> {
   );
 }
 
-export async function listAdminExperiences(): Promise<ExperienceResponse[]> {
-  return requestJson<ExperienceResponse[]>(
-    "/admin/experiences/",
+export async function listAdminExperiences(
+  lang: LanguageCode = "en",
+): Promise<ExperienceResponse[]> {
+  const items = await requestJson<ExperienceResponse[]>(
+    withAdminLang("/admin/experiences/", lang),
     { method: "GET" },
-    demoExperienceList,
+    sortExperiencesByRecency(demoExperienceList),
+  );
+  return sortExperiencesByRecency(items);
+}
+
+export async function getAdminExperience(
+  id: string,
+  lang: LanguageCode = "en",
+): Promise<ExperienceResponse> {
+  const fromDemo = demoExperienceList.find((item) => item.id === id);
+  return requestJson<ExperienceResponse>(
+    withAdminLang(`/admin/experiences/${id}/`, lang),
+    { method: "GET" },
+    fromDemo ?? {
+      id,
+      slug: "experience-detail",
+      role: "Role",
+      title: "Experience",
+      overview: "",
+      responsibilities: "",
+      contributions: null,
+      start_date: "2024-01-01",
+      end_date: null,
+      employer: "Employer",
+      client: null,
+      urls: [],
+      skills: [],
+      content_language: "en",
+    },
   );
 }
 
 export async function createAdminExperience(
   payload: AdminExperienceFormData,
 ): Promise<ExperienceResponse> {
+  const csrfToken = await readCsrfToken();
+  const prepared = prepareAdminExperiencePayload(payload);
+  const lang = prepared.language_code;
   return requestJson<ExperienceResponse>(
-    "/admin/experiences/",
+    withAdminLang("/admin/experiences/", lang),
     {
       method: "POST",
-      body: JSON.stringify(payload),
-    },
-    {
-      id: `exp-${Date.now()}`,
-      slug: payload.slug || "new-experience",
-      role: payload.role,
-      title: payload.title || payload.role,
-      overview: payload.overview,
-      responsibilities: payload.responsibilities,
-      contributions: payload.contributions,
-      start_date: payload.start_date,
-      end_date: payload.end_date,
-      employer: payload.employer,
-      client: payload.client,
-      urls: payload.urls,
-      skills: [],
-      content_language: "en",
+      headers: {
+        "X-CSRFToken": csrfToken,
+      },
+      body: JSON.stringify({
+        ...prepared,
+        language_code: toApiLanguage(prepared.language_code),
+      }),
     },
   );
 }
@@ -406,37 +492,38 @@ export async function updateAdminExperience(
   id: string,
   payload: Partial<AdminExperienceFormData>,
 ): Promise<ExperienceResponse> {
+  const csrfToken = await readCsrfToken();
+  const prepared =
+    payload.slug !== undefined && payload.role !== undefined
+      ? prepareAdminExperiencePayload(payload as AdminExperienceFormData)
+      : payload;
+  const lang = prepared.language_code ?? "en";
   return requestJson<ExperienceResponse>(
-    `/admin/experiences/${id}/`,
+    withAdminLang(`/admin/experiences/${id}/`, lang),
     {
       method: "PATCH",
-      body: JSON.stringify(payload),
-    },
-    {
-      id,
-      slug: payload.slug ?? "updated-experience",
-      role: payload.role ?? "Updated role",
-      title: payload.title ?? payload.role ?? "Updated role",
-      overview: payload.overview ?? "",
-      responsibilities: payload.responsibilities ?? "",
-      contributions: payload.contributions ?? null,
-      start_date: payload.start_date ?? "2024-01-01",
-      end_date: payload.end_date ?? null,
-      employer: payload.employer ?? "Updated employer",
-      client: payload.client ?? null,
-      urls: payload.urls ?? [],
-      skills: [],
-      content_language: "en",
+      headers: {
+        "X-CSRFToken": csrfToken,
+      },
+      body: JSON.stringify({
+        ...prepared,
+        ...(prepared.language_code
+          ? { language_code: toApiLanguage(prepared.language_code) }
+          : {}),
+      }),
     },
   );
 }
 
 export async function deleteAdminExperience(id: string): Promise<boolean> {
-  return requestJson<boolean>(
-    `/admin/experiences/${id}/`,
-    { method: "DELETE" },
-    true,
-  );
+  const csrfToken = await readCsrfToken();
+
+  return requestJson<boolean>(`/admin/experiences/${id}/`, {
+    method: "DELETE",
+    headers: {
+      "X-CSRFToken": csrfToken,
+    },
+  });
 }
 
 export async function listAdminSkills(): Promise<SkillResponse[]> {
@@ -450,64 +537,41 @@ export async function listAdminSkills(): Promise<SkillResponse[]> {
 export async function createAdminSkill(
   payload: AdminSkillFormData,
 ): Promise<SkillResponse> {
-  return requestJson<SkillResponse>(
-    "/admin/skills/",
-    {
-      method: "POST",
-      body: JSON.stringify(payload),
+  const csrfToken = await readCsrfToken();
+
+  return requestJson<SkillResponse>("/admin/skills/", {
+    method: "POST",
+    headers: {
+      "X-CSRFToken": csrfToken,
     },
-    {
-      id: `skill-${Date.now()}`,
-      name: payload.name,
-      slug: payload.slug || payload.name.toLowerCase().replace(/\s+/g, "-"),
-      category: payload.category,
-      domain: payload.domain,
-      proficiency_level: payload.proficiency_level,
-      experience_source: payload.experience_source,
-      display_name: payload.display_name || payload.name,
-      description: payload.description,
-      duration_months: payload.duration_months,
-      is_featured: payload.is_featured,
-      order: payload.order,
-      content_language: "en",
-    },
-  );
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function updateAdminSkill(
   id: string,
   payload: Partial<AdminSkillFormData>,
 ): Promise<SkillResponse> {
-  return requestJson<SkillResponse>(
-    `/admin/skills/${id}/`,
-    {
-      method: "PATCH",
-      body: JSON.stringify(payload),
+  const csrfToken = await readCsrfToken();
+
+  return requestJson<SkillResponse>(`/admin/skills/${id}/`, {
+    method: "PATCH",
+    headers: {
+      "X-CSRFToken": csrfToken,
     },
-    {
-      id,
-      name: payload.name ?? "Updated skill",
-      slug: payload.slug ?? "updated-skill",
-      category: payload.category ?? "tool",
-      domain: payload.domain ?? "frontend",
-      proficiency_level: payload.proficiency_level ?? "intermediate",
-      experience_source: payload.experience_source ?? "professional",
-      display_name: payload.display_name ?? payload.name ?? "Updated skill",
-      description: payload.description ?? "",
-      duration_months: payload.duration_months ?? 12,
-      is_featured: payload.is_featured ?? false,
-      order: payload.order ?? 1,
-      content_language: "en",
-    },
-  );
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function deleteAdminSkill(id: string): Promise<boolean> {
-  return requestJson<boolean>(
-    `/admin/skills/${id}/`,
-    { method: "DELETE" },
-    true,
-  );
+  const csrfToken = await readCsrfToken();
+
+  return requestJson<boolean>(`/admin/skills/${id}/`, {
+    method: "DELETE",
+    headers: {
+      "X-CSRFToken": csrfToken,
+    },
+  });
 }
 
 export function isAdminMutationResult<T>(

@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 
+import { AdminIconButton } from "@/components/admin/admin-icon-button";
+import { IconPencil, IconTrash } from "@/components/admin/admin-icons";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import {
   createAdminSkill,
   deleteAdminSkill,
@@ -92,35 +95,45 @@ export default function AdminSkillsPage() {
   };
 
   return (
-    <div style={{ display: "grid", gap: 24 }}>
-      <header>
-        <p style={{ margin: 0, color: "#93c5fd", fontSize: 12, textTransform: "uppercase", letterSpacing: 1.5 }}>
-          Manage skills
-        </p>
-        <h1 style={{ margin: "8px 0 0", fontSize: 32 }}>Skills</h1>
-      </header>
+    <div className="section-stack">
+      <AdminPageHeader eyebrow="Loadout" title="Skills" />
 
-      <div style={{ display: "grid", gap: 20 }}>
-        <form onSubmit={handleSubmit} style={{ display: "grid", gap: 16, padding: 24, borderRadius: 16, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
+      <div className="section-stack">
+        <form className="admin-form" onSubmit={handleSubmit}>
+          <div className="admin-form-grid">
+            <label className="admin-field">
               <span>Name</span>
-              <input value={form.name} onChange={(event) => handleField("name", event.target.value)} style={inputStyle} />
+              <input
+                className="admin-input"
+                value={form.name}
+                onChange={(event) => handleField("name", event.target.value)}
+              />
             </label>
-            <label style={{ display: "grid", gap: 8 }}>
+            <label className="admin-field">
               <span>Display name</span>
-              <input value={form.display_name} onChange={(event) => handleField("display_name", event.target.value)} style={inputStyle} />
+              <input
+                className="admin-input"
+                value={form.display_name}
+                onChange={(event) => handleField("display_name", event.target.value)}
+              />
             </label>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
+          <div className="admin-form-grid">
+            <label className="admin-field">
               <span>Slug</span>
-              <input value={form.slug} onChange={(event) => handleField("slug", event.target.value)} style={inputStyle} />
+              <input
+                className="admin-input"
+                value={form.slug}
+                onChange={(event) => handleField("slug", event.target.value)}
+              />
             </label>
-            <label style={{ display: "grid", gap: 8 }}>
+            <label className="admin-field">
               <span>Category</span>
-              <select value={form.category} onChange={(event) => handleField("category", event.target.value)} style={inputStyle}>
+              <select
+                value={form.category}
+                onChange={(event) => handleField("category", event.target.value)}
+              >
                 <option value="language">Language</option>
                 <option value="framework">Framework</option>
                 <option value="tool">Tool</option>
@@ -130,9 +143,12 @@ export default function AdminSkillsPage() {
                 <option value="other">Other</option>
               </select>
             </label>
-            <label style={{ display: "grid", gap: 8 }}>
+            <label className="admin-field">
               <span>Domain</span>
-              <select value={form.domain} onChange={(event) => handleField("domain", event.target.value)} style={inputStyle}>
+              <select
+                value={form.domain}
+                onChange={(event) => handleField("domain", event.target.value)}
+              >
                 <option value="ios">iOS</option>
                 <option value="android">Android</option>
                 <option value="frontend">Frontend</option>
@@ -142,65 +158,101 @@ export default function AdminSkillsPage() {
             </label>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
+          <div className="admin-form-grid">
+            <label className="admin-field">
               <span>Proficiency</span>
-              <select value={form.proficiency_level} onChange={(event) => handleField("proficiency_level", event.target.value)} style={inputStyle}>
+              <select
+                value={form.proficiency_level}
+                onChange={(event) => handleField("proficiency_level", event.target.value)}
+              >
                 <option value="beginner">Beginner / Learning</option>
                 <option value="intermediate">Intermediate</option>
                 <option value="expert">Expert</option>
               </select>
             </label>
-            <label style={{ display: "grid", gap: 8 }}>
+            <label className="admin-field">
               <span>Experience source</span>
-              <select value={form.experience_source} onChange={(event) => handleField("experience_source", event.target.value)} style={inputStyle}>
+              <select
+                value={form.experience_source}
+                onChange={(event) => handleField("experience_source", event.target.value)}
+              >
                 <option value="professional">Professional</option>
                 <option value="non_professional">Non-professional</option>
               </select>
             </label>
           </div>
 
-          <label style={{ display: "grid", gap: 8 }}>
+          <label className="admin-field">
             <span>Description</span>
-            <textarea rows={4} value={form.description} onChange={(event) => handleField("description", event.target.value)} style={{ ...inputStyle, resize: "vertical" }} />
+            <textarea
+              rows={4}
+              value={form.description}
+              onChange={(event) => handleField("description", event.target.value)}
+            />
           </label>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
+          <div className="admin-form-grid">
+            <label className="admin-field">
               <span>Duration months</span>
-              <input type="number" value={form.duration_months ?? 0} onChange={(event) => handleField("duration_months", Number(event.target.value) || 0)} style={inputStyle} />
+              <input
+                type="number"
+                className="admin-input"
+                value={form.duration_months ?? 0}
+                onChange={(event) => handleField("duration_months", Number(event.target.value) || 0)}
+              />
             </label>
-            <label style={{ display: "grid", gap: 8 }}>
+            <label className="admin-field">
               <span>Order</span>
-              <input type="number" value={form.order} onChange={(event) => handleField("order", Number(event.target.value) || 1)} style={inputStyle} />
+              <input
+                type="number"
+                className="admin-input"
+                value={form.order}
+                onChange={(event) => handleField("order", Number(event.target.value) || 1)}
+              />
             </label>
           </div>
 
-          <label style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <input type="checkbox" checked={form.is_featured} onChange={(event) => handleField("is_featured", event.target.checked)} />
+          <label className="admin-field-inline">
+            <input
+              type="checkbox"
+              checked={form.is_featured}
+              onChange={(event) => handleField("is_featured", event.target.checked)}
+            />
             <span>Featured</span>
           </label>
 
-          {status ? <div role="status" style={{ color: "#bfdbfe" }}>{status}</div> : null}
+          {status ? (
+            <p role="status" className="admin-status">
+              {status}
+            </p>
+          ) : null}
 
-          <button type="submit" style={buttonStyle}>{selectedId ? "Update skill" : "Create skill"}</button>
+          <button type="submit" className="admin-button-primary">
+            {selectedId ? "Update skill" : "Create skill"}
+          </button>
         </form>
 
-        <div style={{ display: "grid", gap: 12 }}>
+        <div className="admin-list">
           {items.length === 0 ? (
-            <div style={{ padding: 20, borderRadius: 12, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)" }}>
-              No skills available.
-            </div>
+            <div className="section-card empty-state">No skills available.</div>
           ) : (
             items.map((item) => (
-              <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: 18, borderRadius: 12, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)" }}>
+              <div key={item.id} className="admin-list-row">
                 <div>
-                  <div style={{ fontWeight: 700 }}>{item.display_name || item.name}</div>
-                  <div style={{ color: "#cbd5e1" }}>{item.category}</div>
+                  <div className="admin-list-row-title">{item.display_name || item.name}</div>
+                  <div className="admin-list-row-meta">{item.category}</div>
                 </div>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button type="button" onClick={() => handleSelect(item)} style={secondaryButtonStyle}>Edit</button>
-                  <button type="button" onClick={() => void handleDelete(item.id)} style={dangerButtonStyle}>Delete</button>
+                <div className="admin-row-actions">
+                  <AdminIconButton label="Edit" onClick={() => handleSelect(item)}>
+                    <IconPencil />
+                  </AdminIconButton>
+                  <AdminIconButton
+                    label="Delete"
+                    variant="danger"
+                    onClick={() => void handleDelete(item.id)}
+                  >
+                    <IconTrash />
+                  </AdminIconButton>
                 </div>
               </div>
             ))
@@ -210,42 +262,3 @@ export default function AdminSkillsPage() {
     </div>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "#0f172a",
-  color: "#f8fafc",
-  boxSizing: "border-box",
-};
-
-const buttonStyle: React.CSSProperties = {
-  width: "fit-content",
-  padding: "12px 16px",
-  border: 0,
-  borderRadius: 10,
-  background: "#2563eb",
-  color: "#fff",
-  fontWeight: 700,
-  cursor: "pointer",
-};
-
-const secondaryButtonStyle: React.CSSProperties = {
-  padding: "8px 12px",
-  borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "transparent",
-  color: "#e2e8f0",
-  cursor: "pointer",
-};
-
-const dangerButtonStyle: React.CSSProperties = {
-  padding: "8px 12px",
-  borderRadius: 10,
-  border: 0,
-  background: "#dc2626",
-  color: "#fff",
-  cursor: "pointer",
-};

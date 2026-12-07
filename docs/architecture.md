@@ -3,16 +3,13 @@
 ## Main domains
 
 - Profile: public identity, profile picture URL, profile links, spoken languages.
-- Organization: company/client identity and optional company website URL.
-- Employment: employment period and organization relationships.
-- Experience: project under an employment period, with multiple project URLs.
+- Experience: portfolio projects with localized employer/client names, multiple project URLs.
 - Skills: canonical skill list, localized labels, project association and source CV claims.
 - Private data: isolated admin-only personal details.
 
 ## URL fields
 
 - `Profile.profile_picture_url`: nullable URL for the profile image.
-- `Organization.website_url`: nullable company website.
 - `ProfileLink.url`: multiple profile/social/professional links per profile.
 - `ExperienceURL.url`: multiple URLs per project, classified by link type.
 

@@ -9,7 +9,6 @@ The API is versioned under `/api/v1/`. Current public routes include:
 | Route | Purpose |
 |---|---|
 | `/api/v1/profile/` | Public profile |
-| `/api/v1/organizations/` | Organizations |
 | `/api/v1/experiences/` | Published experiences |
 | `/api/v1/experiences/{slug}/` | Experience detail |
 | `/api/v1/skills/` | Skills |
@@ -23,8 +22,7 @@ Localized public requests use the `lang` query parameter, such as `/api/v1/profi
 ## Domain apps
 
 - `profile`: public profile, translations, profile links, and spoken languages.
-- `organizations`: employer and client organizations.
-- `experiences`: employment periods, projects, translations, project links, and skills.
+- `experiences`: projects, translations (including localized employer/client), project links, and skills.
 - `skills`: canonical skills, translations, and source claims.
 - `private_data`: private profile fields behind admin-only access.
 - `accounts`: role and permission setup.

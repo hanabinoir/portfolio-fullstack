@@ -22,7 +22,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "apps.accounts",
     "apps.profile",
-    "apps.organizations",
+    "apps.organizations",  # migrations only; models removed in 0002
     "apps.experiences",
     "apps.skills",
     "apps.private_data",

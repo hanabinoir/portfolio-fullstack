@@ -91,7 +91,7 @@ export const skillDomainLabels: Record<LanguageCode, Record<SkillDomain, string>
       backend: "バックエンド",
       cross_platform: "クロスプラットフォーム",
     },
-    "zh-Hant-TW": {
+    "zh-TW": {
       ios: "iOS",
       android: "Android",
       frontend: "前端",
@@ -121,7 +121,7 @@ export const skillProficiencyLabels: Record<
     intermediate: "実務可",
     expert: "エキスパート",
   },
-  "zh-Hant-TW": {
+  "zh-TW": {
     beginner: "學習中",
     intermediate: "熟練",
     expert: "專家",
@@ -155,7 +155,7 @@ export const skillCategoryLabels: Record<
     database: "データベース",
     other: "その他",
   },
-  "zh-Hant-TW": {
+  "zh-TW": {
     language: "程式語言",
     framework: "框架",
     tool: "工具",
@@ -193,7 +193,7 @@ export function formatDuration(months: number, locale: LanguageCode): string {
     parts.push(
       locale === "ja"
         ? `${years}年`
-        : locale === "zh-Hant-TW"
+        : locale === "zh-TW"
           ? `${years} 年`
           : locale === "ko"
             ? `${years}년`
@@ -204,7 +204,7 @@ export function formatDuration(months: number, locale: LanguageCode): string {
     parts.push(
       locale === "ja"
         ? `${remainingMonths}か月`
-        : locale === "zh-Hant-TW"
+        : locale === "zh-TW"
           ? `${remainingMonths} 個月`
           : locale === "ko"
             ? `${remainingMonths}개월`

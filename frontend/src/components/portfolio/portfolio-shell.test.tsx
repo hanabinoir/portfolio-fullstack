@@ -32,7 +32,7 @@ describe("PortfolioShell", () => {
 
     expect(screen.getByRole("heading", { name: "Profile" })).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: /PROFILE/ }).getAttribute("aria-current"),
+      screen.getByRole("link", { name: /IDENTITY/ }).getAttribute("aria-current"),
     ).toBe("location");
   });
 
@@ -41,13 +41,13 @@ describe("PortfolioShell", () => {
     vi.mocked(usePathname).mockReturnValue("/experiences");
 
     render(
-      <PortfolioShell locale="zh-Hant-TW">
+      <PortfolioShell locale="zh-TW">
         <p>Section</p>
       </PortfolioShell>,
     );
 
     expect(
-      screen.getByRole("link", { name: /EXPERIENCES/ }).textContent,
+      screen.getByRole("link", { name: /MISSION LOG/ }).textContent,
     ).toContain("工作經歷");
     expect(screen.getByRole("link", { name: "日本語" }).getAttribute("href")).toBe(
       "/experiences?lang=ja",

@@ -3,21 +3,21 @@ import type { LanguageCode } from "@/types/api";
 export const localeNames: Record<LanguageCode, string> = {
   en: "English",
   ja: "日本語",
-  "zh-Hant-TW": "繁體中文（台灣）",
+  "zh-TW": "繁體中文（台灣）",
   ko: "한국어",
 };
 
 export const localeTags: Record<LanguageCode, string> = {
   en: "en",
   ja: "ja",
-  "zh-Hant-TW": "zh-Hant-TW",
+  "zh-TW": "zh-TW",
   ko: "ko",
 };
 
 export const sectionIds = ["profile", "experiences", "skills"] as const;
 
 export function isLanguageCode(value: string | undefined): value is LanguageCode {
-  return value === "en" || value === "ja" || value === "zh-Hant-TW" || value === "ko";
+  return value === "en" || value === "ja" || value === "zh-TW" || value === "ko";
 }
 
 const english = {
@@ -31,19 +31,19 @@ const english = {
   languageShortNames: {
     en: "EN",
     ja: "日本語",
-    "zh-Hant-TW": "繁中",
+    "zh-TW": "繁中",
     ko: "한국어",
   },
   sections: {
-    profile: { label: "PROFILE", subtitle: "Profile" },
-    experiences: { label: "EXPERIENCES", subtitle: "Experiences" },
-    skills: { label: "SKILLS", subtitle: "Skills" },
+    profile: { label: "IDENTITY", subtitle: "Profile" },
+    experiences: { label: "MISSION LOG", subtitle: "Experiences" },
+    skills: { label: "LOADOUT", subtitle: "Skills" },
   },
   profileHeading: "Profile",
   profileBasicsHeading: "Basics",
   profileHealinesHeading: "Headlines",
-  experiencesHeading: "Experience",
-  skillsHeading: "Technical skills",
+  experiencesHeading: "Experiences",
+  skillsHeading: "Skills",
   responsibilitiesTitle: "Responsibilities",
   contributionsTitle: "Contributions",
   coreTechnologies: "Core technologies",
@@ -86,9 +86,9 @@ export const messages: Record<LanguageCode, typeof english> = {
     title: "開発者ポートフォリオ",
     languageLabel: "言語",
     sections: {
-      profile: { label: "PROFILE", subtitle: "プロフィール" },
-      experiences: { label: "EXPERIENCES", subtitle: "職務経歴" },
-      skills: { label: "SKILLS", subtitle: "技術スキル" },
+      profile: { label: "IDENTITY", subtitle: "プロフィール" },
+      experiences: { label: "MISSION LOG", subtitle: "職務経歴" },
+      skills: { label: "LOADOUT", subtitle: "技術スキル" },
     },
     profileHeading: "プロフィール",
     profileBasicsHeading: "基本情報",
@@ -124,7 +124,7 @@ export const messages: Record<LanguageCode, typeof english> = {
       other: "リンク",
     },
   },
-  "zh-Hant-TW": {
+  "zh-TW": {
     ...english,
     brand: "作品集 // 個人簡介",
     navigation: "主要導覽",
@@ -134,9 +134,9 @@ export const messages: Record<LanguageCode, typeof english> = {
     title: "開發者作品集",
     languageLabel: "語言",
     sections: {
-      profile: { label: "PROFILE", subtitle: "個人簡介" },
-      experiences: { label: "EXPERIENCES", subtitle: "工作經歷" },
-      skills: { label: "SKILLS", subtitle: "技術技能" },
+      profile: { label: "IDENTITY", subtitle: "個人簡介" },
+      experiences: { label: "MISSION LOG", subtitle: "工作經歷" },
+      skills: { label: "LOADOUT", subtitle: "技術技能" },
     },
     profileHeading: "個人簡介",
     profileBasicsHeading: "基本資料",
@@ -182,9 +182,9 @@ export const messages: Record<LanguageCode, typeof english> = {
     title: "개발자 포트폴리오",
     languageLabel: "언어",
     sections: {
-      profile: { label: "PROFILE", subtitle: "프로필" },
-      experiences: { label: "EXPERIENCES", subtitle: "경력" },
-      skills: { label: "SKILLS", subtitle: "기술 역량" },
+      profile: { label: "IDENTITY", subtitle: "프로필" },
+      experiences: { label: "MISSION LOG", subtitle: "경력" },
+      skills: { label: "LOADOUT", subtitle: "기술 역량" },
     },
     profileHeading: "프로필",
     profileBasicsHeading: "기본 정보",

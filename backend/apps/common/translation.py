@@ -3,11 +3,23 @@ from collections.abc import Iterable
 from apps.common.models import LANGUAGE_CODE_CHOICES
 
 
+_LANGUAGE_ALIASES = {
+    "zh-hant-tw": "zh-TW",
+    "zh-hk": "zh-TW",
+    "zh_tw": "zh-TW",
+}
+
+
+def normalize_language_code(value):
+    candidate = str(value).strip().lower()
+    return _LANGUAGE_ALIASES.get(candidate, candidate)
+
+
 def get_requested_language(request=None, value=None, default="en"):
     if value is not None:
-        candidate = str(value).strip().lower()
+        candidate = normalize_language_code(value)
     elif request is not None:
-        candidate = str(request.query_params.get("lang", default)).strip().lower()
+        candidate = normalize_language_code(request.query_params.get("lang", default))
     else:
         candidate = default
 

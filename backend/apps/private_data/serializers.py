@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
-from apps.experiences.models import Employment, Experience, ExperienceTranslation, ExperienceURL
-from apps.organizations.models import Organization
+from apps.common.translation import get_requested_language
+from apps.experiences.models import Experience, ExperienceTranslation, ExperienceURL
 from apps.private_data.models import PrivateProfile
 from apps.skills.models import Skill, SkillTranslation
 
@@ -14,7 +14,7 @@ class PrivateProfileSerializer(serializers.ModelSerializer):
 
 
 class AdminExperienceSerializer(serializers.Serializer):
-    slug = serializers.SlugField(required=False, allow_blank=False)
+    slug = serializers.SlugField(required=False, allow_blank=True)
     role = serializers.CharField(required=False, allow_blank=False)
     title = serializers.CharField(required=False, allow_blank=False)
     overview = serializers.CharField(required=False, allow_blank=True)
@@ -22,27 +22,46 @@ class AdminExperienceSerializer(serializers.Serializer):
     contributions = serializers.CharField(required=False, allow_blank=True, allow_null=True)
     start_date = serializers.DateField(required=False)
     end_date = serializers.DateField(required=False, allow_null=True)
-    employer = serializers.CharField(required=False, allow_blank=False)
+    employer = serializers.CharField(required=False, allow_blank=True)
     client = serializers.CharField(required=False, allow_blank=True, allow_null=True)
     is_published = serializers.BooleanField(required=False, default=True)
     order = serializers.IntegerField(required=False, min_value=0)
     urls = serializers.ListField(required=False, child=serializers.DictField(), default=list)
+    language_code = serializers.CharField(required=False, allow_blank=False)
 
-    def _get_or_create_organization(self, name):
-        if not name:
-            return None
-        return Organization.objects.get_or_create(name=name.strip(), defaults={"website_url": None})[0]
+    def validate(self, attrs):
+        if attrs.get("slug") == "":
+            attrs.pop("slug", None)
+        if attrs.get("employer") == "":
+            attrs["employer"] = ""
+        if attrs.get("client") == "":
+            attrs["client"] = None
+        if attrs.get("contributions") == "":
+            attrs["contributions"] = None
+        return attrs
 
-    def _upsert_translation(self, experience, validated_data):
+    def _resolve_language_code(self, validated_data):
+        explicit = validated_data.get("language_code")
+        if explicit:
+            return get_requested_language(value=explicit)
+        return self.context.get("language_code", "en")
+
+    def _upsert_translation(self, experience, validated_data, language_code):
+        defaults = {
+            "title": validated_data.get("title") or experience.role,
+            "overview": validated_data.get("overview") or "",
+            "responsibilities": validated_data.get("responsibilities") or "",
+            "contributions": validated_data.get("contributions"),
+        }
+        if "employer" in validated_data:
+            defaults["employer"] = validated_data.get("employer") or ""
+        if "client" in validated_data:
+            defaults["client"] = validated_data.get("client")
+
         ExperienceTranslation.objects.update_or_create(
             experience=experience,
-            language_code="en",
-            defaults={
-                "title": validated_data.get("title") or experience.role,
-                "overview": validated_data.get("overview") or "",
-                "responsibilities": validated_data.get("responsibilities") or "",
-                "contributions": validated_data.get("contributions"),
-            },
+            language_code=language_code,
+            defaults=defaults,
         )
 
     def _sync_urls(self, experience, urls):
@@ -62,22 +81,7 @@ class AdminExperienceSerializer(serializers.Serializer):
             )
 
     def create(self, validated_data):
-        employer_name = validated_data.get("employer") or "Portfolio"
-        employer_org = self._get_or_create_organization(employer_name)
-        client_name = validated_data.get("client")
-        client_org = self._get_or_create_organization(client_name) if client_name else None
-
-        employment = Employment.objects.create(
-            employer=employer_org,
-            client=client_org,
-            start_date=validated_data.get("start_date") or validated_data.get("end_date") or "2024-01-01",
-            end_date=validated_data.get("end_date"),
-            employment_type="full_time",
-            order=validated_data.get("order", 0),
-        )
-
         experience = Experience.objects.create(
-            employment=employment,
             slug=validated_data.get("slug") or (validated_data.get("role") or "experience").lower().replace(" ", "-"),
             role=validated_data.get("role") or "Portfolio experience",
             start_date=validated_data.get("start_date") or validated_data.get("end_date") or "2024-01-01",
@@ -85,22 +89,13 @@ class AdminExperienceSerializer(serializers.Serializer):
             is_published=validated_data.get("is_published", True),
             order=validated_data.get("order", 0),
         )
-        self._upsert_translation(experience, validated_data)
+        language_code = self._resolve_language_code(validated_data)
+        self._upsert_translation(experience, validated_data, language_code)
         self._sync_urls(experience, validated_data.get("urls", []))
         return experience
 
     def update(self, instance, validated_data):
-        if "employer" in validated_data or "client" in validated_data or "start_date" in validated_data or "end_date" in validated_data:
-            employment = instance.employment
-            if "employer" in validated_data and validated_data.get("employer"):
-                employment.employer = self._get_or_create_organization(validated_data["employer"])
-            if "client" in validated_data and validated_data.get("client"):
-                employment.client = self._get_or_create_organization(validated_data["client"])
-            if "start_date" in validated_data:
-                employment.start_date = validated_data["start_date"]
-            if "end_date" in validated_data:
-                employment.end_date = validated_data["end_date"]
-            employment.save()
+        language_code = self._resolve_language_code(validated_data)
 
         instance.slug = validated_data.get("slug", instance.slug)
         instance.role = validated_data.get("role", instance.role)
@@ -110,8 +105,25 @@ class AdminExperienceSerializer(serializers.Serializer):
         instance.order = validated_data.get("order", instance.order)
         instance.save()
 
-        if "title" in validated_data or "overview" in validated_data or "responsibilities" in validated_data or "contributions" in validated_data:
-            self._upsert_translation(instance, {**validated_data, "title": validated_data.get("title", instance.role), "overview": validated_data.get("overview", ""), "responsibilities": validated_data.get("responsibilities", "")})
+        translation_fields = (
+            "title",
+            "overview",
+            "responsibilities",
+            "contributions",
+            "employer",
+            "client",
+        )
+        if any(field in validated_data for field in translation_fields):
+            self._upsert_translation(
+                instance,
+                {
+                    **validated_data,
+                    "title": validated_data.get("title", instance.role),
+                    "overview": validated_data.get("overview", ""),
+                    "responsibilities": validated_data.get("responsibilities", ""),
+                },
+                language_code,
+            )
 
         if "urls" in validated_data:
             self._sync_urls(instance, validated_data["urls"])

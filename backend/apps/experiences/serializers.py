@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from apps.common.translation import get_requested_language, get_translation_for
-from apps.experiences.models import Employment, Experience, ExperiencePhase, ExperienceSkill, ExperienceTranslation, ExperienceURL
+from apps.experiences.models import Experience, ExperiencePhase, ExperienceSkill, ExperienceTranslation, ExperienceURL
 
 
 class ExperiencePhaseSerializer(serializers.ModelSerializer):
@@ -87,31 +87,27 @@ class ExperienceSerializer(serializers.ModelSerializer):
         return translation.contributions if translation else None
 
     def get_employer(self, obj):
-        lang = self._lang()
-        name = obj.employment.employer.name
-        translation = obj.employment.employer.translations.filter(language_code=lang).first() or obj.employment.employer.translations.filter(language_code="en").first()
-        return translation.display_name if translation else name
+        translation = self._translation(obj)
+        return translation.employer if translation else ""
 
     def get_client(self, obj):
-        if not obj.employment.client:
-            return None
-        lang = self._lang()
-        name = obj.employment.client.name
-        translation = obj.employment.client.translations.filter(language_code=lang).first() or obj.employment.client.translations.filter(language_code="en").first()
-        return translation.display_name if translation else name
+        translation = self._translation(obj)
+        return translation.client if translation else None
 
     def get_content_language(self, obj):
         translation = self._translation(obj)
         return translation.language_code if translation else "en"
 
 
-class EmploymentSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Employment
-        fields = ["id", "employer", "client", "start_date", "end_date", "employment_type", "order"]
-
-
 class ExperienceTranslationSerializer(serializers.ModelSerializer):
     class Meta:
         model = ExperienceTranslation
-        fields = ["language_code", "title", "overview", "responsibilities", "contributions"]
+        fields = [
+            "language_code",
+            "title",
+            "overview",
+            "responsibilities",
+            "contributions",
+            "employer",
+            "client",
+        ]
