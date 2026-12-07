@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
 import {
@@ -54,19 +54,33 @@ describe("ExperienceEditor", () => {
     );
   });
 
-  it("shows markdown source by default and preview when toggled", () => {
+  it("shows markdown source and live preview together", () => {
     render(<ExperienceEditor mode="create" />);
 
-    expect(screen.queryByLabelText("Overview Markdown preview")).toBeNull();
     const source = screen.getByLabelText("Overview Markdown source");
+    const preview = screen.getByLabelText("Overview Markdown preview");
     fireEvent.change(source, {
       target: { value: "**Improved** reliability\nStill reliable" },
     });
 
-    fireEvent.click(screen.getAllByLabelText("Show preview")[0]);
-    const preview = screen.getByLabelText("Overview Markdown preview");
     expect(preview.querySelector("strong")?.textContent).toBe("Improved");
-    expect(screen.queryByLabelText("Overview Markdown source")).toBeNull();
+    expect(screen.getByLabelText("Overview Markdown source")).toBeTruthy();
+  });
+
+  it("applies bold formatting from the toolbar", () => {
+    render(<ExperienceEditor mode="create" />);
+
+    const source = screen.getByLabelText("Overview Markdown source") as HTMLTextAreaElement;
+    fireEvent.change(source, { target: { value: "reliable" } });
+    source.setSelectionRange(0, 8);
+    const overviewToolbar = screen.getByLabelText("Overview Markdown formatting");
+    fireEvent.click(within(overviewToolbar).getByRole("button", { name: "Bold" }));
+
+    expect((screen.getByLabelText("Overview Markdown source") as HTMLTextAreaElement).value).toBe(
+      "**reliable**",
+    );
+    const preview = screen.getByLabelText("Overview Markdown preview");
+    expect(preview.querySelector("strong")?.textContent).toBe("reliable");
   });
 
   it("discards without saving", () => {

@@ -10,6 +10,12 @@ import {
   getAdminExperience,
   updateAdminExperience,
 } from "@/lib/admin-api";
+import {
+  applyBulletListPrefix,
+  applyHeadingPrefix,
+  applyOrderedListPrefix,
+  wrapMarkdown,
+} from "@/lib/markdown-insert";
 import { fromApiLanguage } from "@/lib/language-code";
 import { localeNames } from "@/lib/i18n";
 import { useAdminLanguage, useBeforeAdminLanguageChange } from "@/lib/use-admin-language";
@@ -406,47 +412,146 @@ function MarkdownField({
   disabled?: boolean;
 }) {
   const fieldId = `experience-${label.toLowerCase()}`;
-  const [showPreview, setShowPreview] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const toolbarId = `${fieldId}-toolbar`;
+
+  const applyEdit = useCallback(
+    (edit: ReturnType<typeof wrapMarkdown>) => {
+      onChange(edit.nextValue);
+      const textarea = textareaRef.current;
+      if (!textarea) return;
+      requestAnimationFrame(() => {
+        textarea.focus();
+        textarea.setSelectionRange(edit.selectionStart, edit.selectionEnd);
+      });
+    },
+    [onChange],
+  );
+
+  const withSelection = useCallback(
+    (fn: (input: { value: string; selectionStart: number; selectionEnd: number }) => ReturnType<typeof wrapMarkdown>) => {
+      const textarea = textareaRef.current;
+      const selectionStart = textarea?.selectionStart ?? value.length;
+      const selectionEnd = textarea?.selectionEnd ?? value.length;
+      applyEdit(fn({ value, selectionStart, selectionEnd }));
+    },
+    [applyEdit, value],
+  );
 
   return (
-    <div className="admin-field">
-      <div className="admin-toolbar">
-        <label className="admin-toolbar-title" htmlFor={fieldId}>
-          {label}
-        </label>
-        <label className="admin-field-inline">
-          <input
-            type="checkbox"
-            checked={showPreview}
-            onChange={(event) => setShowPreview(event.target.checked)}
+    <div className="admin-field admin-markdown-field">
+      <label className="admin-toolbar-title" htmlFor={fieldId}>
+        {label}
+      </label>
+
+      <div
+        id={toolbarId}
+        className="admin-markdown-toolbar"
+        role="toolbar"
+        aria-label={`${label} Markdown formatting`}
+      >
+        <div className="admin-markdown-toolbar-group" role="group" aria-label="Font">
+          <button
+            type="button"
+            className="admin-markdown-tool"
             disabled={disabled}
-          />
-          <span>Show preview</span>
-        </label>
+            title="Bold"
+            aria-label="Bold"
+            onClick={() => withSelection((input) => wrapMarkdown(input, "**"))}
+          >
+            <strong>B</strong>
+          </button>
+          <button
+            type="button"
+            className="admin-markdown-tool"
+            disabled={disabled}
+            title="Italic"
+            aria-label="Italic"
+            onClick={() => withSelection((input) => wrapMarkdown(input, "*"))}
+          >
+            <em>I</em>
+          </button>
+        </div>
+        <div className="admin-markdown-toolbar-group" role="group" aria-label="Headings">
+          <button
+            type="button"
+            className="admin-markdown-tool"
+            disabled={disabled}
+            title="Heading 1"
+            aria-label="Heading 1"
+            onClick={() => withSelection((input) => applyHeadingPrefix(input, 1))}
+          >
+            H1
+          </button>
+          <button
+            type="button"
+            className="admin-markdown-tool"
+            disabled={disabled}
+            title="Heading 2"
+            aria-label="Heading 2"
+            onClick={() => withSelection((input) => applyHeadingPrefix(input, 2))}
+          >
+            H2
+          </button>
+          <button
+            type="button"
+            className="admin-markdown-tool"
+            disabled={disabled}
+            title="Heading 3"
+            aria-label="Heading 3"
+            onClick={() => withSelection((input) => applyHeadingPrefix(input, 3))}
+          >
+            H3
+          </button>
+        </div>
+        <div className="admin-markdown-toolbar-group" role="group" aria-label="Lists">
+          <button
+            type="button"
+            className="admin-markdown-tool"
+            disabled={disabled}
+            title="Bullet list"
+            aria-label="Bullet list"
+            onClick={() => withSelection(applyBulletListPrefix)}
+          >
+            •
+          </button>
+          <button
+            type="button"
+            className="admin-markdown-tool"
+            disabled={disabled}
+            title="Numbered list"
+            aria-label="Numbered list"
+            onClick={() => withSelection(applyOrderedListPrefix)}
+          >
+            1.
+          </button>
+        </div>
       </div>
 
-      {showPreview ? (
-        <div
-          className="markdown-preview admin-markdown-preview-box"
-          aria-label={`${label} Markdown preview`}
-        >
-          {value.trim() ? (
-            <ReactMarkdown remarkPlugins={[remarkBreaks]}>{value}</ReactMarkdown>
-          ) : (
-            <p className="empty-state">Nothing to preview yet.</p>
-          )}
-        </div>
-      ) : (
-        <textarea
-          id={fieldId}
-          aria-label={`${label} Markdown source`}
-          rows={6}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder="Write Markdown..."
-          disabled={disabled}
-        />
-      )}
+      <textarea
+        ref={textareaRef}
+        id={fieldId}
+        aria-label={`${label} Markdown source`}
+        aria-controls={`${fieldId}-preview`}
+        rows={6}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="Write Markdown..."
+        disabled={disabled}
+      />
+
+      <p className="admin-markdown-preview-label">Preview</p>
+      <div
+        id={`${fieldId}-preview`}
+        className="markdown-preview admin-markdown-preview-box"
+        aria-label={`${label} Markdown preview`}
+      >
+        {value.trim() ? (
+          <ReactMarkdown remarkPlugins={[remarkBreaks]}>{value}</ReactMarkdown>
+        ) : (
+          <p className="empty-state">Nothing to preview yet.</p>
+        )}
+      </div>
     </div>
   );
 }
