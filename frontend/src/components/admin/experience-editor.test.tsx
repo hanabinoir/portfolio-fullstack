@@ -19,10 +19,7 @@ vi.mock("@/lib/admin-api", () => ({
 }));
 
 vi.mock("@/lib/use-admin-language", () => ({
-  useAdminLanguage: () => {
-    const React = require("react") as typeof import("react");
-    return React.useState<import("@/types/api").LanguageCode>("en");
-  },
+  useAdminLanguage: () => ["en", vi.fn()] as const,
   useBeforeAdminLanguageChange: vi.fn(),
 }));
 

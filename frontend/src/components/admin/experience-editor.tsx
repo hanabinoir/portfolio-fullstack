@@ -140,7 +140,7 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
         const item = await getAdminExperience(experienceId, lang);
         const mappedLanguage = fromApiLanguage(item.content_language);
         setContentLanguage(mappedLanguage);
-        setForm((current) => {
+        setForm(() => {
           const base = sharedSnapshot.current ?? experienceToFormData(item, lang);
           sharedSnapshot.current = {
             ...base,
