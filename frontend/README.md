@@ -13,7 +13,7 @@ The frontend is the public portfolio experience, built with Next.js App Router, 
 
 The API helper in `src/lib/api.ts` uses `API_INTERNAL_URL` for server-side requests and `NEXT_PUBLIC_API_BASE_URL` for browser-side requests. The browser URL is public, so never put credentials or other secrets in `NEXT_PUBLIC_*` variables.
 
-Localized API requests use the `lang` query parameter (for example, `/profile/?lang=ja`). The frontend supports `en`, `ja`, `zh-Hant-TW`, and `ko`. Locale labels and section translations live in `src/lib/i18n.ts`; when the backend returns English fallback content, the UI identifies it using `content_language`.
+Localized API requests use the `lang` query parameter (for example, `/profile/?lang=ja`). The frontend supports `en`, `ja`, `zh-TW`, and `ko`. Locale labels and section translations live in `src/lib/i18n.ts`; when the backend returns English fallback content, the UI identifies it using `content_language`.
 
 ## UI guidance
 

@@ -41,7 +41,7 @@ describe("PortfolioShell", () => {
     vi.mocked(usePathname).mockReturnValue("/experiences");
 
     render(
-      <PortfolioShell locale="zh-Hant-TW">
+      <PortfolioShell locale="zh-TW">
         <p>Section</p>
       </PortfolioShell>,
     );

@@ -3,21 +3,21 @@ import type { LanguageCode } from "@/types/api";
 export const localeNames: Record<LanguageCode, string> = {
   en: "English",
   ja: "日本語",
-  "zh-Hant-TW": "繁體中文（台灣）",
+  "zh-TW": "繁體中文（台灣）",
   ko: "한국어",
 };
 
 export const localeTags: Record<LanguageCode, string> = {
   en: "en",
   ja: "ja",
-  "zh-Hant-TW": "zh-Hant-TW",
+  "zh-TW": "zh-TW",
   ko: "ko",
 };
 
 export const sectionIds = ["profile", "experiences", "skills"] as const;
 
 export function isLanguageCode(value: string | undefined): value is LanguageCode {
-  return value === "en" || value === "ja" || value === "zh-Hant-TW" || value === "ko";
+  return value === "en" || value === "ja" || value === "zh-TW" || value === "ko";
 }
 
 const english = {
@@ -31,7 +31,7 @@ const english = {
   languageShortNames: {
     en: "EN",
     ja: "日本語",
-    "zh-Hant-TW": "繁中",
+    "zh-TW": "繁中",
     ko: "한국어",
   },
   sections: {
@@ -124,7 +124,7 @@ export const messages: Record<LanguageCode, typeof english> = {
       other: "リンク",
     },
   },
-  "zh-Hant-TW": {
+  "zh-TW": {
     ...english,
     brand: "作品集 // 個人簡介",
     navigation: "主要導覽",

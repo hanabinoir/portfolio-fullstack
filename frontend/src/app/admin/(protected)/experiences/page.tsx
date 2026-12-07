@@ -1,96 +1,56 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 
-import {
-  createAdminExperience,
-  deleteAdminExperience,
-  listAdminExperiences,
-  updateAdminExperience,
-} from "@/lib/admin-api";
-import type { AdminExperienceFormData, ExperienceResponse } from "@/types/api";
+import { AdminLanguageTabs } from "@/components/admin/admin-language-tabs";
+import { formatDate } from "@/components/portfolio/portfolio-format";
+import { deleteAdminExperience, listAdminExperiences } from "@/lib/admin-api";
+import { messages } from "@/lib/i18n";
+import { useAdminLanguage } from "@/lib/use-admin-language";
+import type { ExperienceResponse, LanguageCode } from "@/types/api";
 
-const emptyExperience: AdminExperienceFormData = {
-  slug: "",
-  role: "",
-  title: "",
-  overview: "",
-  responsibilities: "",
-  contributions: "",
-  start_date: "2024-01-01",
-  end_date: null,
-  employer: "",
-  client: null,
-  is_published: true,
-  order: 1,
-  urls: [],
+const cardStyle: React.CSSProperties = {
+  borderRadius: 12,
+  background: "rgba(15, 23, 42, 0.8)",
+  border: "1px solid rgba(148, 163, 184, 0.2)",
+  overflow: "hidden",
 };
 
 export default function AdminExperiencesPage() {
+  const [language, setLanguage] = useAdminLanguage();
   const [items, setItems] = useState<ExperienceResponse[]>([]);
-  const [form, setForm] = useState<AdminExperienceFormData>(emptyExperience);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [status, setStatus] = useState<string>("");
+  const text = messages[language];
 
   useEffect(() => {
     const load = async () => {
-      const next = await listAdminExperiences();
+      const next = await listAdminExperiences(language);
       setItems(next);
+      setSelectedId(next[0]?.id ?? null);
     };
 
     void load();
-  }, []);
+  }, [language]);
 
-  const handleField = (key: keyof AdminExperienceFormData, value: string | boolean | number | null) => {
-    setForm((current) => ({ ...current, [key]: value }));
-  };
-
-  const handleSelect = (item: ExperienceResponse) => {
-    setSelectedId(item.id);
-    setForm({
-      slug: item.slug,
-      role: item.role,
-      title: item.title,
-      overview: item.overview,
-      responsibilities: item.responsibilities,
-      contributions: item.contributions ?? "",
-      start_date: item.start_date,
-      end_date: item.end_date,
-      employer: item.employer,
-      client: item.client,
-      is_published: true,
-      order: 1,
-      urls: item.urls,
-    });
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    try {
-      if (selectedId) {
-        const updated = await updateAdminExperience(selectedId, form);
-        setItems((current) => current.map((item) => (item.id === selectedId ? updated : item)));
-        setStatus("Experience updated.");
-      } else {
-        const created = await createAdminExperience(form);
-        setItems((current) => [created, ...current]);
-        setStatus("Experience created.");
-      }
-
-      setSelectedId(null);
-      setForm(emptyExperience);
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Unable to save experience.");
-    }
-  };
+  const expandedId = selectedId;
 
   const handleDelete = async (id: string) => {
     try {
       await deleteAdminExperience(id);
-      setItems((current) => current.filter((item) => item.id !== id));
+      setItems((current) => {
+        const next = current.filter((item) => item.id !== id);
+        setSelectedId((currentSelected) => {
+          if (currentSelected !== id) {
+            return currentSelected;
+          }
+          return next[0]?.id ?? null;
+        });
+        return next;
+      });
       setStatus("Experience deleted.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Unable to delete experience.");
@@ -99,167 +59,233 @@ export default function AdminExperiencesPage() {
 
   return (
     <div style={{ display: "grid", gap: 24 }}>
-      <header>
-        <p style={{ margin: 0, color: "#93c5fd", fontSize: 12, textTransform: "uppercase", letterSpacing: 1.5 }}>
-          Manage experiences
-        </p>
-        <h1 style={{ margin: "8px 0 0", fontSize: 32 }}>Experiences</h1>
-      </header>
-
-      <div style={{ display: "grid", gap: 20 }}>
-        <form onSubmit={handleSubmit} style={{ display: "grid", gap: 16, padding: 24, borderRadius: 16, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span>Role</span>
-              <input value={form.role} onChange={(event) => handleField("role", event.target.value)} style={inputStyle} />
-            </label>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span>Title</span>
-              <input value={form.title} onChange={(event) => handleField("title", event.target.value)} style={inputStyle} />
-            </label>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span>Employer</span>
-              <input value={form.employer} onChange={(event) => handleField("employer", event.target.value)} style={inputStyle} />
-            </label>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span>Client</span>
-              <input value={form.client ?? ""} onChange={(event) => handleField("client", event.target.value || null)} style={inputStyle} />
-            </label>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span>Start date</span>
-              <input type="date" value={form.start_date} onChange={(event) => handleField("start_date", event.target.value)} style={inputStyle} />
-            </label>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span>End date</span>
-              <input type="date" value={form.end_date ?? ""} onChange={(event) => handleField("end_date", event.target.value || null)} style={inputStyle} />
-            </label>
-          </div>
-
-          <MarkdownField
-            label="Overview"
-            value={form.overview}
-            onChange={(value) => handleField("overview", value)}
-          />
-
-          <MarkdownField
-            label="Responsibilities"
-            value={form.responsibilities}
-            onChange={(value) => handleField("responsibilities", value)}
-          />
-
-          <MarkdownField
-            label="Contributions"
-            value={form.contributions ?? ""}
-            onChange={(value) => handleField("contributions", value)}
-          />
-
-          <label style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <input type="checkbox" checked={form.is_published} onChange={(event) => handleField("is_published", event.target.checked)} />
-            <span>Published</span>
-          </label>
-
-          {status ? <div role="status" style={{ color: "#bfdbfe" }}>{status}</div> : null}
-
-          <button type="submit" style={buttonStyle}>{selectedId ? "Update experience" : "Create experience"}</button>
-        </form>
-
-        <div style={{ display: "grid", gap: 12 }}>
-          {items.length === 0 ? (
-            <div style={{ padding: 20, borderRadius: 12, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)" }}>
-              No experiences available.
-            </div>
-          ) : (
-            items.map((item) => (
-              <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: 18, borderRadius: 12, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)" }}>
-                <div>
-                  <div style={{ fontWeight: 700 }}>{item.title || item.role}</div>
-                  <div style={{ color: "#cbd5e1" }}>{item.employer}</div>
-                </div>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button type="button" onClick={() => handleSelect(item)} style={secondaryButtonStyle}>Edit</button>
-                  <button type="button" onClick={() => void handleDelete(item.id)} style={dangerButtonStyle}>Delete</button>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MarkdownField({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  const fieldId = `experience-${label.toLowerCase()}`;
-
-  return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <label htmlFor={fieldId}>{label}</label>
-      <div
+      <header
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-          gap: 12,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          gap: 16,
+          flexWrap: "wrap",
         }}
       >
-        <textarea
-          id={fieldId}
-          aria-label={`${label} Markdown source`}
-          rows={6}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder="Write Markdown..."
-          style={{ ...inputStyle, minHeight: 160, resize: "vertical" }}
-        />
-        <div
-          className="markdown-preview"
-          aria-label={`${label} Markdown preview`}
-          style={{
-            minHeight: 160,
-            padding: "10px 12px",
-            borderRadius: 10,
-            border: "1px solid rgba(148, 163, 184, 0.3)",
-            background: "#111827",
-            color: "#e2e8f0",
-            overflowWrap: "anywhere",
-          }}
-        >
-          <div style={{ marginBottom: 8, color: "#93c5fd", fontSize: 12 }}>
-            Preview
-          </div>
-          {value.trim() ? (
-            <ReactMarkdown remarkPlugins={[remarkBreaks]}>{value}</ReactMarkdown>
-          ) : (
-            <p style={{ margin: 0, color: "#94a3b8" }}>Nothing to preview yet.</p>
-          )}
+        <div>
+          <p style={{ margin: 0, color: "#93c5fd", fontSize: 12, textTransform: "uppercase", letterSpacing: 1.5 }}>
+            Manage experiences
+          </p>
+          <h1 style={{ margin: "8px 0 0", fontSize: 32 }}>Experiences</h1>
         </div>
-      </div>
+        <Link href="/admin/experiences/new" style={{ ...buttonStyle, textDecoration: "none" }}>
+          + Create
+        </Link>
+      </header>
+
+      <AdminLanguageTabs language={language} onChange={setLanguage} />
+
+      {status ? <div role="status" style={{ color: "#bfdbfe" }}>{status}</div> : null}
+
+      {items.length === 0 ? (
+        <div style={{ ...cardStyle, padding: 20 }}>No experiences available.</div>
+      ) : (
+        <div style={{ display: "grid", gap: 12 }}>
+          {items.map((item) => {
+            const isExpanded = expandedId === item.id;
+            return (
+              <article
+                key={item.id}
+                style={{
+                  ...cardStyle,
+                  border: isExpanded
+                    ? "1px solid rgba(96, 165, 250, 0.8)"
+                    : cardStyle.border,
+                  background: isExpanded
+                    ? "rgba(15, 23, 42, 0.95)"
+                    : cardStyle.background,
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() =>
+                    setSelectedId((current) => (current === item.id ? null : item.id))
+                  }
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 16,
+                    padding: "18px 20px",
+                    border: 0,
+                    background: "transparent",
+                    color: "#f8fafc",
+                    textAlign: "left",
+                    cursor: "pointer",
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: 17 }}>{item.title || item.role}</div>
+                    <div style={{ color: "#cbd5e1", marginTop: 4 }}>{item.employer}</div>
+                  </div>
+                  <span style={{ color: "#93c5fd", fontSize: 20, lineHeight: 1 }} aria-hidden="true">
+                    {isExpanded ? "−" : "+"}
+                  </span>
+                </button>
+
+                {isExpanded ? (
+                  <div
+                    style={{
+                      display: "grid",
+                      gap: 16,
+                      padding: "0 20px 20px",
+                      borderTop: "1px solid rgba(148, 163, 184, 0.2)",
+                    }}
+                  >
+                    <ExperienceDetail
+                      experience={item}
+                      language={language}
+                      responsibilitiesTitle={text.responsibilitiesTitle}
+                      contributionsTitle={text.contributionsTitle}
+                      presentLabel={text.present}
+                      fallbackLabel={text.englishFallback}
+                    />
+
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      <Link
+                        href={`/admin/experiences/${item.id}`}
+                        style={{ ...secondaryButtonStyle, textDecoration: "none" }}
+                      >
+                        Edit
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => void handleDelete(item.id)}
+                        style={dangerButtonStyle}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
 
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "#0f172a",
-  color: "#f8fafc",
-  boxSizing: "border-box",
-};
+function ExperienceDetail({
+  experience,
+  language,
+  responsibilitiesTitle,
+  contributionsTitle,
+  presentLabel,
+  fallbackLabel,
+}: {
+  experience: ExperienceResponse;
+  language: LanguageCode;
+  responsibilitiesTitle: string;
+  contributionsTitle: string;
+  presentLabel: string;
+  fallbackLabel: string;
+}) {
+  return (
+    <div style={{ display: "grid", gap: 16, paddingTop: 16 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
+          color: "#cbd5e1",
+          fontSize: 14,
+        }}
+      >
+        <span>{experience.employer}</span>
+        <time dateTime={experience.start_date}>
+          {formatDate(experience.start_date, language)}
+          {" — "}
+          {experience.end_date ? formatDate(experience.end_date, language) : presentLabel}
+        </time>
+      </div>
+
+      {experience.client ? (
+        <div style={{ color: "#94a3b8", fontSize: 14 }}>Client: {experience.client}</div>
+      ) : null}
+
+      {experience.content_language !== language ? (
+        <p style={{ margin: 0, color: "#fcd34d", fontSize: 14 }}>{fallbackLabel}</p>
+      ) : null}
+
+      <p style={{ margin: 0, color: "#93c5fd", fontSize: 16 }}>{experience.role}</p>
+
+      {experience.overview ? <MarkdownBlock content={experience.overview} /> : null}
+
+      {experience.responsibilities ? (
+        <section style={{ display: "grid", gap: 8 }}>
+          <h3
+            style={{
+              margin: 0,
+              fontSize: 14,
+              textTransform: "uppercase",
+              letterSpacing: 1.2,
+              color: "#93c5fd",
+            }}
+          >
+            {responsibilitiesTitle}
+          </h3>
+          <MarkdownBlock content={experience.responsibilities} />
+        </section>
+      ) : null}
+
+      {experience.contributions ? (
+        <section style={{ display: "grid", gap: 8 }}>
+          <h3
+            style={{
+              margin: 0,
+              fontSize: 14,
+              textTransform: "uppercase",
+              letterSpacing: 1.2,
+              color: "#93c5fd",
+            }}
+          >
+            {contributionsTitle}
+          </h3>
+          <MarkdownBlock content={experience.contributions} />
+        </section>
+      ) : null}
+
+      {experience.skills.length > 0 ? (
+        <ul style={{ margin: 0, paddingLeft: 18, color: "#e2e8f0" }}>
+          {experience.skills.map((skill) => (
+            <li key={skill.skill_name}>{skill.skill_name}</li>
+          ))}
+        </ul>
+      ) : null}
+
+      {experience.urls.length > 0 ? (
+        <ul style={{ margin: 0, paddingLeft: 18 }}>
+          {experience.urls.map((url) => (
+            <li key={url.url}>
+              <a href={url.url} target="_blank" rel="noreferrer" style={{ color: "#93c5fd" }}>
+                {url.label || url.url}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+function MarkdownBlock({ content }: { content: string }) {
+  return (
+    <div className="markdown-preview" style={{ color: "#e2e8f0", overflowWrap: "anywhere" }}>
+      <ReactMarkdown remarkPlugins={[remarkBreaks]}>{content}</ReactMarkdown>
+    </div>
+  );
+}
 
 const buttonStyle: React.CSSProperties = {
   width: "fit-content",

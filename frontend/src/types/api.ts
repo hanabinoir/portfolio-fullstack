@@ -2,7 +2,7 @@
  * Starter API types. Generate these from the OpenAPI schema once the API
  * contract stabilizes; do not manually duplicate a growing schema.
  */
-export type LanguageCode = "en" | "ja" | "zh-Hant-TW" | "ko";
+export type LanguageCode = "en" | "ja" | "zh-TW" | "ko";
 
 export interface LocalizedContent {
   content_language: LanguageCode;
@@ -140,6 +140,7 @@ export interface AdminExperienceFormData {
   is_published: boolean;
   order: number;
   urls: ExperienceUrl[];
+  language_code: LanguageCode;
 }
 
 export interface AdminSkillFormData {

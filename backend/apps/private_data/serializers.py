@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from apps.common.translation import get_requested_language
 from apps.experiences.models import Employment, Experience, ExperienceTranslation, ExperienceURL
 from apps.organizations.models import Organization
 from apps.private_data.models import PrivateProfile
@@ -27,16 +28,23 @@ class AdminExperienceSerializer(serializers.Serializer):
     is_published = serializers.BooleanField(required=False, default=True)
     order = serializers.IntegerField(required=False, min_value=0)
     urls = serializers.ListField(required=False, child=serializers.DictField(), default=list)
+    language_code = serializers.CharField(required=False, allow_blank=False)
+
+    def _resolve_language_code(self, validated_data):
+        explicit = validated_data.get("language_code")
+        if explicit:
+            return get_requested_language(value=explicit)
+        return self.context.get("language_code", "en")
 
     def _get_or_create_organization(self, name):
         if not name:
             return None
         return Organization.objects.get_or_create(name=name.strip(), defaults={"website_url": None})[0]
 
-    def _upsert_translation(self, experience, validated_data):
+    def _upsert_translation(self, experience, validated_data, language_code):
         ExperienceTranslation.objects.update_or_create(
             experience=experience,
-            language_code="en",
+            language_code=language_code,
             defaults={
                 "title": validated_data.get("title") or experience.role,
                 "overview": validated_data.get("overview") or "",
@@ -85,11 +93,13 @@ class AdminExperienceSerializer(serializers.Serializer):
             is_published=validated_data.get("is_published", True),
             order=validated_data.get("order", 0),
         )
-        self._upsert_translation(experience, validated_data)
+        language_code = self._resolve_language_code(validated_data)
+        self._upsert_translation(experience, validated_data, language_code)
         self._sync_urls(experience, validated_data.get("urls", []))
         return experience
 
     def update(self, instance, validated_data):
+        language_code = self._resolve_language_code(validated_data)
         if "employer" in validated_data or "client" in validated_data or "start_date" in validated_data or "end_date" in validated_data:
             employment = instance.employment
             if "employer" in validated_data and validated_data.get("employer"):
@@ -111,7 +121,16 @@ class AdminExperienceSerializer(serializers.Serializer):
         instance.save()
 
         if "title" in validated_data or "overview" in validated_data or "responsibilities" in validated_data or "contributions" in validated_data:
-            self._upsert_translation(instance, {**validated_data, "title": validated_data.get("title", instance.role), "overview": validated_data.get("overview", ""), "responsibilities": validated_data.get("responsibilities", "")})
+            self._upsert_translation(
+                instance,
+                {
+                    **validated_data,
+                    "title": validated_data.get("title", instance.role),
+                    "overview": validated_data.get("overview", ""),
+                    "responsibilities": validated_data.get("responsibilities", ""),
+                },
+                language_code,
+            )
 
         if "urls" in validated_data:
             self._sync_urls(instance, validated_data["urls"])

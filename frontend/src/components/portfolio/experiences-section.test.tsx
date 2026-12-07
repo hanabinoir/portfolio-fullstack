@@ -64,7 +64,7 @@ describe("ExperiencesSection", () => {
   });
 
   it("shows translated empty state", () => {
-    render(<ExperiencesSection locale="zh-Hant-TW" experiences={[]} failed={false} />);
+    render(<ExperiencesSection locale="zh-TW" experiences={[]} failed={false} />);
 
     expect(screen.getByText("尚未新增工作經歷。")).toBeTruthy();
   });

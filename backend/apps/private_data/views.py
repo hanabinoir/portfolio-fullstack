@@ -1,4 +1,6 @@
 from django.shortcuts import get_object_or_404
+
+from apps.common.translation import get_requested_language
 from rest_framework import status, viewsets
 from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
@@ -46,30 +48,46 @@ class AdminExperienceViewSet(viewsets.GenericViewSet):
     def get_queryset(self):
         return Experience.objects.select_related("employment", "employment__employer", "employment__client").prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
 
+    def _requested_language(self, request):
+        body_language = request.data.get("language_code") if hasattr(request, "data") else None
+        return get_requested_language(request, body_language)
+
     def list(self, request, *args, **kwargs):
-        serializer = ExperienceSerializer(self.get_queryset(), many=True, context={"request": request, "lang": "en"})
+        lang = get_requested_language(request)
+        serializer = ExperienceSerializer(self.get_queryset(), many=True, context={"request": request, "lang": lang})
         return Response(serializer.data)
 
     def create(self, request, *args, **kwargs):
-        serializer = AdminExperienceSerializer(data=request.data)
+        lang = self._requested_language(request)
+        serializer = AdminExperienceSerializer(
+            data=request.data,
+            context={"language_code": lang},
+        )
         serializer.is_valid(raise_exception=True)
         experience = serializer.save()
         response = experience.__class__.objects.filter(pk=experience.pk).select_related("employment", "employment__employer", "employment__client").prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations").first()
         from apps.experiences.serializers import ExperienceSerializer
-        return Response(ExperienceSerializer(response, context={"request": request, "lang": "en"}).data, status=status.HTTP_201_CREATED)
+        return Response(ExperienceSerializer(response, context={"request": request, "lang": lang}).data, status=status.HTTP_201_CREATED)
 
     def retrieve(self, request, *args, **kwargs):
         experience = get_object_or_404(self.get_queryset(), pk=kwargs.get("pk"))
+        lang = get_requested_language(request)
         from apps.experiences.serializers import ExperienceSerializer
-        return Response(ExperienceSerializer(experience, context={"request": request, "lang": "en"}).data)
+        return Response(ExperienceSerializer(experience, context={"request": request, "lang": lang}).data)
 
     def update(self, request, *args, **kwargs):
         experience = get_object_or_404(self.get_queryset(), pk=kwargs.get("pk"))
-        serializer = AdminExperienceSerializer(instance=experience, data=request.data, partial=True)
+        lang = self._requested_language(request)
+        serializer = AdminExperienceSerializer(
+            instance=experience,
+            data=request.data,
+            partial=True,
+            context={"language_code": lang},
+        )
         serializer.is_valid(raise_exception=True)
         updated = serializer.save()
         from apps.experiences.serializers import ExperienceSerializer
-        return Response(ExperienceSerializer(updated, context={"request": request, "lang": "en"}).data)
+        return Response(ExperienceSerializer(updated, context={"request": request, "lang": lang}).data)
 
     def destroy(self, request, *args, **kwargs):
         experience = get_object_or_404(self.get_queryset(), pk=kwargs.get("pk"))

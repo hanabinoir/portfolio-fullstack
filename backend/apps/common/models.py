@@ -6,7 +6,7 @@ LANGUAGE_CODE_CHOICES = [
     ("en", "English"),
     ("ja", "Japanese"),
     ("ko", "Korean"),
-    ("zh-hk", "Cantonese (Hong Kong)"),
+    ("zh-TW", "Traditional Chinese (Taiwan)"),
 ]
 
 
