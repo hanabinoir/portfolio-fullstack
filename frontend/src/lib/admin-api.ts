@@ -1,3 +1,4 @@
+import { sortExperiencesByRecency } from "@/lib/experience-sort";
 import { toApiLanguage, withAdminLang } from "@/lib/language-code";
 import type {
   AdminApiError,
@@ -370,11 +371,12 @@ export async function deleteAdminProfileLink(id: string): Promise<boolean> {
 export async function listAdminExperiences(
   lang: LanguageCode = "en",
 ): Promise<ExperienceResponse[]> {
-  return requestJson<ExperienceResponse[]>(
+  const items = await requestJson<ExperienceResponse[]>(
     withAdminLang("/admin/experiences/", lang),
     { method: "GET" },
-    demoExperienceList,
+    sortExperiencesByRecency(demoExperienceList),
   );
+  return sortExperiencesByRecency(items);
 }
 
 export async function getAdminExperience(

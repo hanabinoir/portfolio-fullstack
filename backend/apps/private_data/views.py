@@ -46,7 +46,11 @@ class AdminExperienceViewSet(viewsets.GenericViewSet):
     serializer_class = ExperienceSerializer
 
     def get_queryset(self):
-        return Experience.objects.select_related("employment", "employment__employer", "employment__client").prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
+        return (
+            Experience.objects.select_related("employment", "employment__employer", "employment__client")
+            .prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
+            .order_by_recency()
+        )
 
     def _requested_language(self, request):
         body_language = request.data.get("language_code") if hasattr(request, "data") else None

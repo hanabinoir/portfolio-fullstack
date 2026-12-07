@@ -44,7 +44,17 @@ class Employment(UUIDModel):
         return f"{self.employer} ({self.start_date} - {self.end_date or 'Present'})"
 
 
+class ExperienceQuerySet(models.QuerySet):
+    def order_by_recency(self):
+        return self.order_by(
+            models.F("end_date").desc(nulls_first=True),
+            models.F("start_date").desc(),
+        )
+
+
 class Experience(UUIDModel):
+    objects = ExperienceQuerySet.as_manager()
+
     employment = models.ForeignKey(Employment, related_name="experiences", on_delete=models.PROTECT)
     slug = models.SlugField(max_length=120, unique=True)
     role = models.CharField(max_length=200)

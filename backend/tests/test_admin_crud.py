@@ -62,6 +62,57 @@ def test_staff_user_can_create_and_list_experiences_via_admin_api():
 
 
 @pytest.mark.django_db
+def test_admin_experience_list_orders_by_end_date_then_start_date():
+    User = get_user_model()
+    user = User.objects.create_user(
+        username="order-admin",
+        email="order-admin@example.com",
+        password="secure-pass-123",
+        is_staff=True,
+        is_superuser=True,
+    )
+
+    client = Client()
+    client.force_login(user)
+
+    def create_experience(slug, start_date, end_date):
+        payload = {
+            "slug": slug,
+            "role": f"Role {slug}",
+            "title": f"Title {slug}",
+            "overview": "Overview",
+            "responsibilities": "Responsibilities",
+            "contributions": "Contributions",
+            "start_date": start_date,
+            "end_date": end_date,
+            "employer": "Example Org",
+            "client": None,
+            "is_published": True,
+            "order": 1,
+            "urls": [],
+            "language_code": "en",
+        }
+        response = client.post(
+            "/api/v1/admin/experiences/?lang=en",
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+        assert response.status_code == 201
+        return response.json()["id"]
+
+    older_id = create_experience("older-role", "2018-01-01", "2020-01-01")
+    current_id = create_experience("current-role", "2023-01-01", None)
+    recent_id = create_experience("recent-role", "2022-01-01", "2024-06-01")
+
+    list_response = client.get("/api/v1/admin/experiences/?lang=en")
+    assert list_response.status_code == 200
+    ordered_ids = [item["id"] for item in list_response.json()]
+
+    assert ordered_ids.index(current_id) < ordered_ids.index(recent_id)
+    assert ordered_ids.index(recent_id) < ordered_ids.index(older_id)
+
+
+@pytest.mark.django_db
 def test_admin_experience_create_and_update_respect_language_code():
     User = get_user_model()
     user = User.objects.create_user(

@@ -6,10 +6,17 @@ from apps.experiences.serializers import ExperienceSerializer
 
 
 class ExperienceViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Experience.objects.filter(is_published=True).select_related("employment", "employment__employer", "employment__client").prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
     serializer_class = ExperienceSerializer
     permission_classes = [AllowAny]
     lookup_field = "slug"
+
+    def get_queryset(self):
+        return (
+            Experience.objects.filter(is_published=True)
+            .select_related("employment", "employment__employer", "employment__client")
+            .prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
+            .order_by_recency()
+        )
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
