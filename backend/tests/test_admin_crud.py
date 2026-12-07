@@ -62,6 +62,85 @@ def test_staff_user_can_create_and_list_experiences_via_admin_api():
 
 
 @pytest.mark.django_db
+def test_admin_experience_create_allows_blank_slug():
+    User = get_user_model()
+    user = User.objects.create_user(
+        username="slug-admin",
+        email="slug-admin@example.com",
+        password="secure-pass-123",
+        is_staff=True,
+        is_superuser=True,
+    )
+
+    client = Client()
+    client.force_login(user)
+
+    payload = {
+        "slug": "",
+        "role": "Platform Engineer",
+        "title": "Platform Engineer",
+        "overview": "",
+        "responsibilities": "Shipped features.",
+        "contributions": "",
+        "start_date": "2024-01-01",
+        "end_date": None,
+        "employer": "Example Org",
+        "client": "",
+        "is_published": True,
+        "order": 1,
+        "urls": [],
+        "language_code": "en",
+    }
+
+    response = client.post(
+        "/api/v1/admin/experiences/?lang=en",
+        data=json.dumps(payload),
+        content_type="application/json",
+    )
+    assert response.status_code == 201
+    assert response.json()["slug"] == "platform-engineer"
+
+
+@pytest.mark.django_db
+def test_admin_experience_create_without_employer_uses_default_organization():
+    User = get_user_model()
+    user = User.objects.create_user(
+        username="employer-admin",
+        email="employer-admin@example.com",
+        password="secure-pass-123",
+        is_staff=True,
+        is_superuser=True,
+    )
+
+    client = Client()
+    client.force_login(user)
+
+    payload = {
+        "role": "Independent Engineer",
+        "title": "Independent Engineer",
+        "overview": "",
+        "responsibilities": "Delivered client work.",
+        "contributions": "",
+        "start_date": "2024-01-01",
+        "end_date": None,
+        "employer": "",
+        "client": None,
+        "is_published": True,
+        "order": 1,
+        "urls": [],
+        "language_code": "en",
+    }
+
+    response = client.post(
+        "/api/v1/admin/experiences/?lang=en",
+        data=json.dumps(payload),
+        content_type="application/json",
+    )
+    assert response.status_code == 201
+    assert response.json()["employer"] == "Portfolio"
+
+
+@pytest.mark.django_db
 def test_admin_experience_list_orders_by_end_date_then_start_date():
     User = get_user_model()
     user = User.objects.create_user(

@@ -15,7 +15,7 @@ class PrivateProfileSerializer(serializers.ModelSerializer):
 
 
 class AdminExperienceSerializer(serializers.Serializer):
-    slug = serializers.SlugField(required=False, allow_blank=False)
+    slug = serializers.SlugField(required=False, allow_blank=True)
     role = serializers.CharField(required=False, allow_blank=False)
     title = serializers.CharField(required=False, allow_blank=False)
     overview = serializers.CharField(required=False, allow_blank=True)
@@ -23,12 +23,23 @@ class AdminExperienceSerializer(serializers.Serializer):
     contributions = serializers.CharField(required=False, allow_blank=True, allow_null=True)
     start_date = serializers.DateField(required=False)
     end_date = serializers.DateField(required=False, allow_null=True)
-    employer = serializers.CharField(required=False, allow_blank=False)
+    employer = serializers.CharField(required=False, allow_blank=True)
     client = serializers.CharField(required=False, allow_blank=True, allow_null=True)
     is_published = serializers.BooleanField(required=False, default=True)
     order = serializers.IntegerField(required=False, min_value=0)
     urls = serializers.ListField(required=False, child=serializers.DictField(), default=list)
     language_code = serializers.CharField(required=False, allow_blank=False)
+
+    def validate(self, attrs):
+        if attrs.get("slug") == "":
+            attrs.pop("slug", None)
+        if attrs.get("employer") == "":
+            attrs.pop("employer", None)
+        if attrs.get("client") == "":
+            attrs["client"] = None
+        if attrs.get("contributions") == "":
+            attrs["contributions"] = None
+        return attrs
 
     def _resolve_language_code(self, validated_data):
         explicit = validated_data.get("language_code")

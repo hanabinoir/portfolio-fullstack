@@ -233,6 +233,12 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
     setIsSaving(true);
     setStatus("");
 
+    if (!form.role.trim() || !form.title.trim()) {
+      setStatus("Role and title are required.");
+      setIsSaving(false);
+      return;
+    }
+
     const payload: AdminExperienceFormData = {
       ...form,
       language_code: language,
@@ -286,6 +292,19 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
           value={form.role}
           onChange={(event) => handleField("role", event.target.value)}
           disabled={isLoadingLanguage}
+        />
+      </label>
+
+      <label className="admin-field">
+        <span>Slug</span>
+        <input
+          className="admin-input"
+          value={form.slug}
+          onChange={(event) => handleField("slug", event.target.value)}
+          disabled={isLoadingLanguage}
+          placeholder="platform-engineer"
+          autoComplete="off"
+          spellCheck={false}
         />
       </label>
 

@@ -52,15 +52,62 @@ async function readCsrfToken(): Promise<string> {
   return getCookie("csrftoken") ?? "";
 }
 
+function formatApiErrorMessage(payload: unknown, status: number): string {
+  if (!payload || typeof payload !== "object") {
+    return `Request failed with status ${status}`;
+  }
+
+  const record = payload as Record<string, unknown>;
+  if (typeof record.detail === "string") {
+    return record.detail;
+  }
+  if (typeof record.message === "string") {
+    return record.message;
+  }
+
+  const fieldMessages: string[] = [];
+  for (const [field, value] of Object.entries(record)) {
+    if (field === "detail" || field === "message" || field === "field_errors") {
+      continue;
+    }
+    if (Array.isArray(value)) {
+      fieldMessages.push(`${field}: ${value.map(String).join(" ")}`);
+    } else if (typeof value === "string") {
+      fieldMessages.push(`${field}: ${value}`);
+    }
+  }
+
+  return fieldMessages.length > 0
+    ? fieldMessages.join("; ")
+    : `Request failed with status ${status}`;
+}
+
 function toErrorPayload(response: Response): Promise<AdminApiError> {
   return response.json().then((payload) => ({
     code: "api_error",
-    message:
-      payload?.detail ??
-      payload?.message ??
-      `Request failed with status ${response.status}`,
+    message: formatApiErrorMessage(payload, response.status),
     field_errors: payload?.field_errors,
   })) as Promise<AdminApiError>;
+}
+
+export function prepareAdminExperiencePayload(
+  payload: AdminExperienceFormData,
+): AdminExperienceFormData {
+  const slug = payload.slug.trim();
+  if (!slug) {
+    throw new Error(
+      "Slug is required. Use a URL-safe identifier (for example, platform-engineer).",
+    );
+  }
+
+  return {
+    ...payload,
+    slug,
+    role: payload.role.trim(),
+    title: payload.title.trim(),
+    employer: payload.employer.trim(),
+    client: payload.client?.trim() ? payload.client.trim() : null,
+  };
 }
 
 async function requestJson<T>(
@@ -410,7 +457,8 @@ export async function createAdminExperience(
   payload: AdminExperienceFormData,
 ): Promise<ExperienceResponse> {
   const csrfToken = await readCsrfToken();
-  const lang = payload.language_code;
+  const prepared = prepareAdminExperiencePayload(payload);
+  const lang = prepared.language_code;
   return requestJson<ExperienceResponse>(
     withAdminLang("/admin/experiences/", lang),
     {
@@ -419,8 +467,8 @@ export async function createAdminExperience(
         "X-CSRFToken": csrfToken,
       },
       body: JSON.stringify({
-        ...payload,
-        language_code: toApiLanguage(payload.language_code),
+        ...prepared,
+        language_code: toApiLanguage(prepared.language_code),
       }),
     },
   );
@@ -431,7 +479,11 @@ export async function updateAdminExperience(
   payload: Partial<AdminExperienceFormData>,
 ): Promise<ExperienceResponse> {
   const csrfToken = await readCsrfToken();
-  const lang = payload.language_code ?? "en";
+  const prepared =
+    payload.slug !== undefined && payload.role !== undefined
+      ? prepareAdminExperiencePayload(payload as AdminExperienceFormData)
+      : payload;
+  const lang = prepared.language_code ?? "en";
   return requestJson<ExperienceResponse>(
     withAdminLang(`/admin/experiences/${id}/`, lang),
     {
@@ -440,9 +492,9 @@ export async function updateAdminExperience(
         "X-CSRFToken": csrfToken,
       },
       body: JSON.stringify({
-        ...payload,
-        ...(payload.language_code
-          ? { language_code: toApiLanguage(payload.language_code) }
+        ...prepared,
+        ...(prepared.language_code
+          ? { language_code: toApiLanguage(prepared.language_code) }
           : {}),
       }),
     },

@@ -30,7 +30,7 @@ describe("PortfolioShell", () => {
       </PortfolioShell>,
     );
 
-    expect(screen.getByRole("heading", { name: "Identity" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Profile" })).toBeTruthy();
     expect(
       screen.getByRole("link", { name: /IDENTITY/ }).getAttribute("aria-current"),
     ).toBe("location");
@@ -48,7 +48,7 @@ describe("PortfolioShell", () => {
 
     expect(
       screen.getByRole("link", { name: /MISSION LOG/ }).textContent,
-    ).toContain("Mission log");
+    ).toContain("工作經歷");
     expect(screen.getByRole("link", { name: "日本語" }).getAttribute("href")).toBe(
       "/experiences?lang=ja",
     );

@@ -5,10 +5,10 @@ import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 
 import { AdminIconButton } from "@/components/admin/admin-icon-button";
-import { IconPencil, IconPlus, IconTrash } from "@/components/admin/admin-icons";
+import { IconPencil, IconPlus } from "@/components/admin/admin-icons";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { formatDate } from "@/components/portfolio/portfolio-format";
-import { deleteAdminExperience, listAdminExperiences } from "@/lib/admin-api";
+import { listAdminExperiences } from "@/lib/admin-api";
 import { messages } from "@/lib/i18n";
 import { useAdminLanguage } from "@/lib/use-admin-language";
 import type { ExperienceResponse, LanguageCode } from "@/types/api";
@@ -17,7 +17,6 @@ export default function AdminExperiencesPage() {
   const [language] = useAdminLanguage();
   const [items, setItems] = useState<ExperienceResponse[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [status, setStatus] = useState<string>("");
   const text = messages[language];
 
   useEffect(() => {
@@ -31,25 +30,6 @@ export default function AdminExperiencesPage() {
   }, [language]);
 
   const expandedId = selectedId;
-
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteAdminExperience(id);
-      setItems((current) => {
-        const next = current.filter((item) => item.id !== id);
-        setSelectedId((currentSelected) => {
-          if (currentSelected !== id) {
-            return currentSelected;
-          }
-          return next[0]?.id ?? null;
-        });
-        return next;
-      });
-      setStatus("Experience deleted.");
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Unable to delete experience.");
-    }
-  };
 
   return (
     <div className="section-stack">
@@ -67,39 +47,65 @@ export default function AdminExperiencesPage() {
         }
       />
 
-      {status ? (
-        <p role="status" className="admin-status">
-          {status}
-        </p>
-      ) : null}
-
       {items.length === 0 ? (
         <div className="section-card empty-state">No experiences available.</div>
       ) : (
         <div className="admin-list">
           {items.map((item) => {
             const isExpanded = expandedId === item.id;
+            const toggleExpanded = () =>
+              setSelectedId((current) => (current === item.id ? null : item.id));
+
             return (
               <article
                 key={item.id}
                 className={`admin-accordion${isExpanded ? " is-expanded" : ""}`}
               >
-                <button
-                  type="button"
-                  className="admin-accordion-trigger"
-                  aria-expanded={isExpanded}
-                  onClick={() =>
-                    setSelectedId((current) => (current === item.id ? null : item.id))
-                  }
-                >
-                  <div>
-                    <h3>{item.title || item.role}</h3>
+                <div className="admin-accordion-header">
+                  <div
+                    className="admin-accordion-leading"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    onClick={toggleExpanded}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Enter" && event.key !== " ") {
+                        return;
+                      }
+                      event.preventDefault();
+                      toggleExpanded();
+                    }}
+                  >
+                    <div className="admin-accordion-title-row">
+                      <h3>{item.title || item.role}</h3>
+                      {isExpanded ? (
+                        <span
+                          className="admin-accordion-title-action"
+                          onClick={(event) => event.stopPropagation()}
+                          onKeyDown={(event) => event.stopPropagation()}
+                        >
+                          <AdminIconButton
+                            label="Edit"
+                            href={`/admin/experiences/${item.id}`}
+                          >
+                            <IconPencil />
+                          </AdminIconButton>
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="admin-list-row-meta">{item.employer}</div>
                   </div>
-                  <span className="admin-accordion-chevron" aria-hidden="true">
+
+                  <button
+                    type="button"
+                    className="admin-accordion-chevron"
+                    aria-expanded={isExpanded}
+                    aria-label={isExpanded ? "Collapse experience" : "Expand experience"}
+                    onClick={toggleExpanded}
+                  >
                     {isExpanded ? "−" : "+"}
-                  </span>
-                </button>
+                  </button>
+                </div>
 
                 {isExpanded ? (
                   <div className="admin-accordion-body">
@@ -111,22 +117,6 @@ export default function AdminExperiencesPage() {
                       presentLabel={text.present}
                       fallbackLabel={text.englishFallback}
                     />
-
-                    <div className="admin-row-actions">
-                      <AdminIconButton
-                        label="Edit"
-                        href={`/admin/experiences/${item.id}`}
-                      >
-                        <IconPencil />
-                      </AdminIconButton>
-                      <AdminIconButton
-                        label="Delete"
-                        variant="danger"
-                        onClick={() => void handleDelete(item.id)}
-                      >
-                        <IconTrash />
-                      </AdminIconButton>
-                    </div>
                   </div>
                 ) : null}
               </article>

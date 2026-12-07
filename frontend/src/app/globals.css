@@ -1257,33 +1257,49 @@ a:focus-visible {
   background: rgba(18, 25, 35, 0.92);
 }
 
-.admin-accordion-trigger {
-  width: 100%;
+.admin-accordion-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  border: 0;
-  background: transparent;
+  gap: 0.35rem;
+  padding-right: 0.65rem;
+}
+
+.admin-accordion-leading {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 0 1rem 1.1rem;
   color: var(--color-text);
   text-align: left;
   cursor: pointer;
 }
 
-.admin-accordion-trigger h3 {
+.admin-accordion-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.admin-accordion-title-row h3 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
 }
 
+.admin-accordion-title-action {
+  flex: 0 0 auto;
+}
+
 .admin-accordion-chevron {
   flex: 0 0 auto;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: transparent;
   color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 1.1rem;
   line-height: 1;
+  cursor: pointer;
 }
 
 .admin-accordion-body {

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   createAdminExperience,
+  prepareAdminExperiencePayload,
   updateAdminExperience,
 } from "@/lib/admin-api";
 import type { AdminExperienceFormData } from "@/types/api";
@@ -22,6 +23,28 @@ const samplePayload: AdminExperienceFormData = {
   urls: [],
   language_code: "en",
 };
+
+describe("prepareAdminExperiencePayload", () => {
+  it("throws when slug is missing", () => {
+    expect(() =>
+      prepareAdminExperiencePayload({ ...samplePayload, slug: "" }),
+    ).toThrow(/Slug is required/i);
+  });
+
+  it("trims slug and text fields", () => {
+    const prepared = prepareAdminExperiencePayload({
+      ...samplePayload,
+      slug: "  platform-engineer  ",
+      role: "  Engineer ",
+      title: "  Title ",
+      employer: "  Org ",
+    });
+    expect(prepared.slug).toBe("platform-engineer");
+    expect(prepared.role).toBe("Engineer");
+    expect(prepared.title).toBe("Title");
+    expect(prepared.employer).toBe("Org");
+  });
+});
 
 describe("admin experience mutations", () => {
   beforeEach(() => {
@@ -95,6 +118,16 @@ describe("admin experience mutations", () => {
       "X-CSRFToken": "test-csrf-token",
     });
     expect(init.method).toBe("POST");
+  });
+
+  it("throws before request when slug is missing", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      createAdminExperience({ ...samplePayload, slug: "  " }),
+    ).rejects.toThrow(/Slug is required/i);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("throws on HTTP error instead of returning fallback data", async () => {
