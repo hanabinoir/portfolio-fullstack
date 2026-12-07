@@ -90,21 +90,35 @@ function toErrorPayload(response: Response): Promise<AdminApiError> {
   })) as Promise<AdminApiError>;
 }
 
+export function slugifyExperienceText(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export function prepareAdminExperiencePayload(
   payload: AdminExperienceFormData,
 ): AdminExperienceFormData {
-  const slug = payload.slug.trim();
+  const role = payload.role.trim();
+  const title = payload.title.trim();
+  const slug =
+    payload.slug.trim() ||
+    slugifyExperienceText(role) ||
+    slugifyExperienceText(title);
+
   if (!slug) {
     throw new Error(
-      "Slug is required. Use a URL-safe identifier (for example, platform-engineer).",
+      "Unable to derive a slug. Add a role or title so this experience can be saved.",
     );
   }
 
   return {
     ...payload,
     slug,
-    role: payload.role.trim(),
-    title: payload.title.trim(),
+    role,
+    title,
     employer: payload.employer.trim(),
     client: payload.client?.trim() ? payload.client.trim() : null,
   };

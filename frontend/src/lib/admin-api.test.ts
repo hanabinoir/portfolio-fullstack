@@ -25,10 +25,24 @@ const samplePayload: AdminExperienceFormData = {
 };
 
 describe("prepareAdminExperiencePayload", () => {
-  it("throws when slug is missing", () => {
+  it("throws when slug cannot be derived", () => {
     expect(() =>
-      prepareAdminExperiencePayload({ ...samplePayload, slug: "" }),
-    ).toThrow(/Slug is required/i);
+      prepareAdminExperiencePayload({
+        ...samplePayload,
+        slug: "",
+        role: "   ",
+        title: "   ",
+      }),
+    ).toThrow(/unable to derive a slug/i);
+  });
+
+  it("derives slug from role when slug is blank", () => {
+    const prepared = prepareAdminExperiencePayload({
+      ...samplePayload,
+      slug: "",
+      role: "Platform Engineer",
+    });
+    expect(prepared.slug).toBe("platform-engineer");
   });
 
   it("trims slug and text fields", () => {
@@ -120,13 +134,18 @@ describe("admin experience mutations", () => {
     expect(init.method).toBe("POST");
   });
 
-  it("throws before request when slug is missing", async () => {
+  it("throws before request when slug cannot be derived", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      createAdminExperience({ ...samplePayload, slug: "  " }),
-    ).rejects.toThrow(/Slug is required/i);
+      createAdminExperience({
+        ...samplePayload,
+        slug: "",
+        role: "   ",
+        title: "   ",
+      }),
+    ).rejects.toThrow(/unable to derive a slug/i);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

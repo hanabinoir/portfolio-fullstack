@@ -1,20 +1,23 @@
+import pytest
 from django.core.management import call_command
-from django.test import TestCase
 
-from apps.experiences.models import Experience
-from apps.organizations.models import Organization
+from apps.experiences.models import Experience, ExperienceTranslation
 from apps.private_data.models import PrivateProfile
-from apps.profile.models import Profile
+from apps.profile.models import Profile, ProfileSpokenLanguage, SpokenLanguage, SpokenLanguageTranslation
 from apps.skills.models import Skill, SkillSourceClaim
 
 
-class PortfolioSeedFixtureTests(TestCase):
-    def test_seed_fixture_populates_portfolio_data(self):
-        call_command("loaddata", "portfolio_seed")
+@pytest.mark.django_db
+def test_seed_fixture_populates_portfolio_data():
+    ProfileSpokenLanguage.objects.all().delete()
+    SpokenLanguageTranslation.objects.all().delete()
+    SpokenLanguage.objects.all().delete()
 
-        self.assertTrue(Profile.objects.exists())
-        self.assertTrue(PrivateProfile.objects.exists())
-        self.assertGreater(Organization.objects.count(), 5)
-        self.assertGreater(Experience.objects.count(), 5)
-        self.assertGreater(Skill.objects.count(), 10)
-        self.assertGreater(SkillSourceClaim.objects.count(), 0)
+    call_command("loaddata", "portfolio_seed")
+
+    assert Profile.objects.exists()
+    assert PrivateProfile.objects.exists()
+    assert Experience.objects.count() > 5
+    assert ExperienceTranslation.objects.filter(employer__gt="").count() > 5
+    assert Skill.objects.count() > 10
+    assert SkillSourceClaim.objects.count() > 0

@@ -1,22 +1,17 @@
 from django.contrib import admin
 
-from .models import Employment, Experience, ExperiencePhase, ExperienceSkill, ExperienceTranslation, ExperienceURL
-
-
-@admin.register(Employment)
-class EmploymentAdmin(admin.ModelAdmin):
-    list_display = ("employer", "client", "start_date", "end_date", "employment_type")
+from .models import Experience, ExperiencePhase, ExperienceSkill, ExperienceTranslation, ExperienceURL
 
 
 @admin.register(Experience)
 class ExperienceAdmin(admin.ModelAdmin):
-    list_display = ("role", "employment", "slug", "is_published", "start_date", "end_date")
+    list_display = ("role", "slug", "is_published", "start_date", "end_date")
     search_fields = ("role", "slug")
 
 
 @admin.register(ExperienceTranslation)
 class ExperienceTranslationAdmin(admin.ModelAdmin):
-    list_display = ("experience", "language_code", "title")
+    list_display = ("experience", "language_code", "title", "employer")
     list_filter = ("language_code",)
 
 

@@ -296,19 +296,6 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
       </label>
 
       <label className="admin-field">
-        <span>Slug</span>
-        <input
-          className="admin-input"
-          value={form.slug}
-          onChange={(event) => handleField("slug", event.target.value)}
-          disabled={isLoadingLanguage}
-          placeholder="platform-engineer"
-          autoComplete="off"
-          spellCheck={false}
-        />
-      </label>
-
-      <label className="admin-field">
         <span>Employer</span>
         <input
           className="admin-input"

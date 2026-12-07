@@ -4,46 +4,6 @@ from django.db import models
 from apps.common.models import LANGUAGE_CODE_CHOICES, UUIDModel
 
 
-class Employment(UUIDModel):
-    EMPLOYMENT_TYPE_CHOICES = [
-        ("full_time", "Full-time"),
-        ("contract", "Contract"),
-        ("dispatch", "Dispatch"),
-        ("freelance", "Freelance"),
-        ("other", "Other"),
-    ]
-
-    employer = models.ForeignKey("organizations.Organization", related_name="employments", on_delete=models.PROTECT)
-    client = models.ForeignKey(
-        "organizations.Organization",
-        related_name="client_employments",
-        on_delete=models.PROTECT,
-        null=True,
-        blank=True,
-    )
-    start_date = models.DateField()
-    end_date = models.DateField(null=True, blank=True)
-    employment_type = models.CharField(max_length=20, choices=EMPLOYMENT_TYPE_CHOICES, default="full_time")
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ["order", "start_date"]
-        constraints = [
-            models.CheckConstraint(
-                condition=models.Q(end_date__isnull=True) | models.Q(end_date__gte=models.F("start_date")),
-                name="employment_end_date_after_start",
-            )
-        ]
-
-    def clean(self):
-        super().clean()
-        if self.end_date and self.start_date and self.end_date < self.start_date:
-            raise ValidationError({"end_date": "End date cannot be earlier than start date."})
-
-    def __str__(self):
-        return f"{self.employer} ({self.start_date} - {self.end_date or 'Present'})"
-
-
 class ExperienceQuerySet(models.QuerySet):
     def order_by_recency(self):
         return self.order_by(
@@ -55,7 +15,6 @@ class ExperienceQuerySet(models.QuerySet):
 class Experience(UUIDModel):
     objects = ExperienceQuerySet.as_manager()
 
-    employment = models.ForeignKey(Employment, related_name="experiences", on_delete=models.PROTECT)
     slug = models.SlugField(max_length=120, unique=True)
     role = models.CharField(max_length=200)
     start_date = models.DateField()
@@ -89,6 +48,8 @@ class ExperienceTranslation(UUIDModel):
     overview = models.TextField(blank=True)
     responsibilities = models.TextField()
     contributions = models.TextField(blank=True, null=True)
+    employer = models.CharField(max_length=200, blank=True, default="")
+    client = models.CharField(max_length=200, null=True, blank=True)
 
     class Meta:
         constraints = [

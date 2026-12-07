@@ -47,8 +47,7 @@ class AdminExperienceViewSet(viewsets.GenericViewSet):
 
     def get_queryset(self):
         return (
-            Experience.objects.select_related("employment", "employment__employer", "employment__client")
-            .prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
+            Experience.objects.prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations")
             .order_by_recency()
         )
 
@@ -69,7 +68,7 @@ class AdminExperienceViewSet(viewsets.GenericViewSet):
         )
         serializer.is_valid(raise_exception=True)
         experience = serializer.save()
-        response = experience.__class__.objects.filter(pk=experience.pk).select_related("employment", "employment__employer", "employment__client").prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations").first()
+        response = experience.__class__.objects.filter(pk=experience.pk).prefetch_related("translations", "urls", "phases", "experience_skills__skill__translations").first()
         from apps.experiences.serializers import ExperienceSerializer
         return Response(ExperienceSerializer(response, context={"request": request, "lang": lang}).data, status=status.HTTP_201_CREATED)
 

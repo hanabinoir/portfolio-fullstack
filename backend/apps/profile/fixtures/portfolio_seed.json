@@ -17,8 +17,8 @@
       "updated_at": "2026-10-22T09:57:06.882Z",
       "profile": "29566b8b-8172-49ce-826c-2de0a66d929d",
       "language_code": "ja",
-      "display_name": "シミズ　ヒロミ",
-      "summary": "日本で約5年の実務経験を持つスマートフォンエンジニアです。"
+      "display_name": "\u30b7\u30df\u30ba\u3000\u30d2\u30ed\u30df",
+      "summary": "\u65e5\u672c\u3067\u7d045\u5e74\u306e\u5b9f\u52d9\u7d4c\u9a13\u3092\u6301\u3064\u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u30a8\u30f3\u30b8\u30cb\u30a2\u3067\u3059\u3002"
     }
   },
   {
@@ -64,7 +64,7 @@
       "language_code": "en",
       "label": "iOS/Android Developer",
       "short_label": "Mobile",
-      "summary": "Experienced in native iOS and Android product development—including UIKit, SwiftUI, and Jetpack Compose—with around five years of hands-on delivery in Japan.",
+      "summary": "Experienced in native iOS and Android product development\u2014including UIKit, SwiftUI, and Jetpack Compose\u2014with around five years of hands-on delivery in Japan.",
       "headline": "f1a2b3c4-d5e6-4789-a012-3456789abcde"
     }
   },
@@ -75,9 +75,9 @@
       "created_at": "2026-10-22T09:57:06.882Z",
       "updated_at": "2026-10-22T09:57:06.882Z",
       "language_code": "ja",
-      "label": "iOS/Androidエンジニア",
-      "short_label": "モバイル",
-      "summary": "UIKit・SwiftUI・Jetpack Compose などを用いた iOS/Android ネイティブ開発を中心に、日本国内で約5年のプロダクト開発経験があります。",
+      "label": "iOS/Android\u30a8\u30f3\u30b8\u30cb\u30a2",
+      "short_label": "\u30e2\u30d0\u30a4\u30eb",
+      "summary": "UIKit\u30fbSwiftUI\u30fbJetpack Compose \u306a\u3069\u3092\u7528\u3044\u305f iOS/Android \u30cd\u30a4\u30c6\u30a3\u30d6\u958b\u767a\u3092\u4e2d\u5fc3\u306b\u3001\u65e5\u672c\u56fd\u5185\u3067\u7d045\u5e74\u306e\u30d7\u30ed\u30c0\u30af\u30c8\u958b\u767a\u7d4c\u9a13\u304c\u3042\u308a\u307e\u3059\u3002",
       "headline": "f1a2b3c4-d5e6-4789-a012-3456789abcde"
     }
   },
@@ -90,7 +90,7 @@
       "language_code": "en",
       "label": "Web Developer",
       "short_label": "Web",
-      "summary": "Delivers web products with JavaScript, React, and PHP/Laravel backends—from customer-facing surfaces to internal tools and integrations.",
+      "summary": "Delivers web products with JavaScript, React, and PHP/Laravel backends\u2014from customer-facing surfaces to internal tools and integrations.",
       "headline": "a9b8c7d6-e5f4-4321-b987-6543210fedcb"
     }
   },
@@ -101,9 +101,9 @@
       "created_at": "2026-10-22T09:57:06.882Z",
       "updated_at": "2026-10-22T09:57:06.882Z",
       "language_code": "ja",
-      "label": "Webエンジニア",
+      "label": "Web\u30a8\u30f3\u30b8\u30cb\u30a2",
       "short_label": "Web",
-      "summary": "JavaScript・React および PHP/Laravel を用いた Web プロダクト開発を行い、ユーザー向けサービスから社内向けツールまで担当してきました。",
+      "summary": "JavaScript\u30fbReact \u304a\u3088\u3073 PHP/Laravel \u3092\u7528\u3044\u305f Web \u30d7\u30ed\u30c0\u30af\u30c8\u958b\u767a\u3092\u884c\u3044\u3001\u30e6\u30fc\u30b6\u30fc\u5411\u3051\u30b5\u30fc\u30d3\u30b9\u304b\u3089\u793e\u5185\u5411\u3051\u30c4\u30fc\u30eb\u307e\u3067\u62c5\u5f53\u3057\u3066\u304d\u307e\u3057\u305f\u3002",
       "headline": "a9b8c7d6-e5f4-4321-b987-6543210fedcb"
     }
   },
@@ -203,7 +203,7 @@
       "updated_at": "2026-10-22T09:57:06.883Z",
       "spoken_language": "c1000001-0000-4000-8000-000000000001",
       "language_code": "ja",
-      "label": "英語"
+      "label": "\u82f1\u8a9e"
     }
   },
   {
@@ -214,7 +214,7 @@
       "updated_at": "2026-10-22T09:57:06.883Z",
       "spoken_language": "c1000002-0000-4000-8000-000000000002",
       "language_code": "ja",
-      "label": "日本語"
+      "label": "\u65e5\u672c\u8a9e"
     }
   },
   {
@@ -225,7 +225,7 @@
       "updated_at": "2026-10-22T09:57:06.883Z",
       "spoken_language": "c1000003-0000-4000-8000-000000000003",
       "language_code": "ja",
-      "label": "中国語（普通話）"
+      "label": "\u4e2d\u56fd\u8a9e\uff08\u666e\u901a\u8a71\uff09"
     }
   },
   {
@@ -236,7 +236,7 @@
       "updated_at": "2026-10-22T09:57:06.883Z",
       "spoken_language": "c1000004-0000-4000-8000-000000000004",
       "language_code": "ja",
-      "label": "広東語"
+      "label": "\u5e83\u6771\u8a9e"
     }
   },
   {
@@ -288,468 +288,11 @@
     }
   },
   {
-    "model": "organizations.organization",
-    "pk": "499d1090-86cf-498f-bc6f-36cc980fcf98",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.962Z",
-      "updated_at": "2026-10-22T09:57:06.962Z",
-      "name": "PTSC",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "5d477d80-e1cd-4779-ab18-afdb08e8d25d",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.950Z",
-      "updated_at": "2026-10-22T09:57:06.950Z",
-      "name": "Rakuten Inc.",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "80fcdaa1-6e54-4e68-90f1-25255cb06089",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.999Z",
-      "updated_at": "2026-10-22T09:57:06.999Z",
-      "name": "Breakfast Courier",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "86070473-a7df-4d14-8c30-51bbbb70ba32",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.885Z",
-      "updated_at": "2026-10-22T09:57:06.885Z",
-      "name": "Railway company",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "8be6b485-9d98-4d53-9f5f-e4396d431991",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.949Z",
-      "updated_at": "2026-10-22T09:57:06.949Z",
-      "name": "Robert Walters",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "aabc5b73-4f17-4579-a91b-1f6ddb858c55",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.981Z",
-      "updated_at": "2026-10-22T09:57:06.981Z",
-      "name": "Shenzhen Tomee Technology Ltd",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "b95eef28-7f9d-4a55-b367-e815e3b5282a",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.967Z",
-      "updated_at": "2026-10-22T09:57:06.967Z",
-      "name": "JFX Ltd",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.916Z",
-      "updated_at": "2026-10-22T09:57:06.916Z",
-      "name": "Up-frontier Inc",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organization",
-    "pk": "fbe06afa-8e34-4b2f-a63f-fa13c01ebecd",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.883Z",
-      "updated_at": "2026-10-22T09:57:06.883Z",
-      "name": "NTT Data",
-      "website_url": ""
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "1c3b4edc-7683-4ec2-947e-9c84d67e3439",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.917Z",
-      "updated_at": "2026-10-22T09:57:06.917Z",
-      "organization": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-      "language_code": "en",
-      "display_name": "Up-frontier Inc"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "1f2a4beb-cfb9-4be7-96e2-da5e3b52a4f1",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.950Z",
-      "updated_at": "2026-10-22T09:57:06.950Z",
-      "organization": "5d477d80-e1cd-4779-ab18-afdb08e8d25d",
-      "language_code": "en",
-      "display_name": "Rakuten Inc."
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "21b81d9b-aaca-4e50-900a-4b67adaaeb43",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.963Z",
-      "updated_at": "2026-10-22T09:57:06.963Z",
-      "organization": "499d1090-86cf-498f-bc6f-36cc980fcf98",
-      "language_code": "ja",
-      "display_name": "PTSC"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "249efb9e-0ea5-43b8-b11f-f8becbe06c04",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.917Z",
-      "updated_at": "2026-10-22T09:57:06.917Z",
-      "organization": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-      "language_code": "ja",
-      "display_name": "Up-frontier Inc"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "479cd2b7-d342-4dff-81df-54b000ce546c",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.884Z",
-      "updated_at": "2026-10-22T09:57:06.884Z",
-      "organization": "fbe06afa-8e34-4b2f-a63f-fa13c01ebecd",
-      "language_code": "en",
-      "display_name": "NTT Data"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "4ca12dc7-c0f7-48cf-8fd5-7e83b596f4b9",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.890Z",
-      "updated_at": "2026-10-22T09:57:06.890Z",
-      "organization": "86070473-a7df-4d14-8c30-51bbbb70ba32",
-      "language_code": "en",
-      "display_name": "Railway company"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "5a4f781d-908e-416d-95ac-9872350fbf62",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.892Z",
-      "updated_at": "2026-10-22T09:57:06.892Z",
-      "organization": "86070473-a7df-4d14-8c30-51bbbb70ba32",
-      "language_code": "ja",
-      "display_name": "Railway company"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "5fc087cd-95b0-48b4-8645-f3ee9e739d39",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.949Z",
-      "updated_at": "2026-10-22T09:57:06.949Z",
-      "organization": "8be6b485-9d98-4d53-9f5f-e4396d431991",
-      "language_code": "en",
-      "display_name": "Robert Walters"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "6e8375f0-d6af-49bf-a848-4ffecfa99bb8",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.999Z",
-      "updated_at": "2026-10-22T09:57:06.999Z",
-      "organization": "80fcdaa1-6e54-4e68-90f1-25255cb06089",
-      "language_code": "en",
-      "display_name": "Breakfast Courier"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "89552717-4789-481e-8685-5ee6d400a034",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.962Z",
-      "updated_at": "2026-10-22T09:57:06.962Z",
-      "organization": "499d1090-86cf-498f-bc6f-36cc980fcf98",
-      "language_code": "en",
-      "display_name": "PTSC"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "a6d2a821-6831-41ed-a16f-e421651ceedf",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.981Z",
-      "updated_at": "2026-10-22T09:57:06.981Z",
-      "organization": "aabc5b73-4f17-4579-a91b-1f6ddb858c55",
-      "language_code": "en",
-      "display_name": "Shenzhen Tomee Technology Ltd"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "a9acd62e-6174-4822-a755-8982a4e843bb",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.949Z",
-      "updated_at": "2026-10-22T09:57:06.949Z",
-      "organization": "8be6b485-9d98-4d53-9f5f-e4396d431991",
-      "language_code": "ja",
-      "display_name": "Robert Walters"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "c9165a7a-7d6a-42de-8de0-90b648dc7432",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.981Z",
-      "updated_at": "2026-10-22T09:57:06.981Z",
-      "organization": "aabc5b73-4f17-4579-a91b-1f6ddb858c55",
-      "language_code": "ja",
-      "display_name": "Shenzhen Tomee Technology Ltd"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "cd28c308-5ed7-4f1b-a912-3ad8cff5d329",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.968Z",
-      "updated_at": "2026-10-22T09:57:06.968Z",
-      "organization": "b95eef28-7f9d-4a55-b367-e815e3b5282a",
-      "language_code": "ja",
-      "display_name": "JFX Ltd"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "db324ee0-5f12-4965-b137-7291e9713b05",
-    "fields": {
-      "created_at": "2026-10-22T09:57:07.000Z",
-      "updated_at": "2026-10-22T09:57:07.000Z",
-      "organization": "80fcdaa1-6e54-4e68-90f1-25255cb06089",
-      "language_code": "ja",
-      "display_name": "Breakfast Courier"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "e44f6a9c-df6e-4705-9d9d-63538e0c7785",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.884Z",
-      "updated_at": "2026-10-22T09:57:06.884Z",
-      "organization": "fbe06afa-8e34-4b2f-a63f-fa13c01ebecd",
-      "language_code": "ja",
-      "display_name": "NTT Data"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "e5e358a9-9a10-45ff-921b-846ac31bf7e9",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.968Z",
-      "updated_at": "2026-10-22T09:57:06.968Z",
-      "organization": "b95eef28-7f9d-4a55-b367-e815e3b5282a",
-      "language_code": "en",
-      "display_name": "JFX Ltd"
-    }
-  },
-  {
-    "model": "organizations.organizationtranslation",
-    "pk": "e6d84c95-2f30-4fb1-a069-6093a037c447",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.950Z",
-      "updated_at": "2026-10-22T09:57:06.950Z",
-      "organization": "5d477d80-e1cd-4779-ab18-afdb08e8d25d",
-      "language_code": "ja",
-      "display_name": "Rakuten Inc."
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "068ed555-c179-4d68-a15e-e9dc5203f00e",
-    "fields": {
-      "created_at": "2026-10-22T09:57:07.000Z",
-      "updated_at": "2026-10-22T09:57:07.000Z",
-      "employer": "80fcdaa1-6e54-4e68-90f1-25255cb06089",
-      "client": null,
-      "start_date": "2017-08-01",
-      "end_date": "2017-12-01",
-      "employment_type": "full_time",
-      "order": 12
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "0e14d4d6-1597-4eba-ac6c-06c05ce5dc45",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.917Z",
-      "updated_at": "2026-10-22T09:57:06.917Z",
-      "employer": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-      "client": null,
-      "start_date": "2025-02-01",
-      "end_date": "2025-10-01",
-      "employment_type": "full_time",
-      "order": 2
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "5a6313d7-481d-496e-a815-b4fd29f02da7",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.929Z",
-      "updated_at": "2026-10-22T09:57:06.929Z",
-      "employer": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-      "client": null,
-      "start_date": "2024-10-01",
-      "end_date": "2025-04-01",
-      "employment_type": "full_time",
-      "order": 3
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "5dc01f64-0a48-46b4-9fcd-bcda5a53b519",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.963Z",
-      "updated_at": "2026-10-22T09:57:06.963Z",
-      "employer": "499d1090-86cf-498f-bc6f-36cc980fcf98",
-      "client": null,
-      "start_date": "2021-07-01",
-      "end_date": "2021-12-01",
-      "employment_type": "full_time",
-      "order": 7
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "61d61dbd-3396-41bc-8ce7-6709fcb201bf",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.982Z",
-      "updated_at": "2026-10-22T09:57:06.982Z",
-      "employer": "aabc5b73-4f17-4579-a91b-1f6ddb858c55",
-      "client": null,
-      "start_date": "2018-08-01",
-      "end_date": "2019-01-01",
-      "employment_type": "full_time",
-      "order": 10
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "7a30f1c9-9f46-4258-8389-22475731e937",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.950Z",
-      "updated_at": "2026-10-22T09:57:06.950Z",
-      "employer": "8be6b485-9d98-4d53-9f5f-e4396d431991",
-      "client": "5d477d80-e1cd-4779-ab18-afdb08e8d25d",
-      "start_date": "2022-01-01",
-      "end_date": "2023-06-01",
-      "employment_type": "full_time",
-      "order": 6
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "85f69ed9-f49b-4f2f-8202-8350415ffd57",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.968Z",
-      "updated_at": "2026-10-22T09:57:06.968Z",
-      "employer": "b95eef28-7f9d-4a55-b367-e815e3b5282a",
-      "client": null,
-      "start_date": "2020-09-01",
-      "end_date": "2020-11-01",
-      "employment_type": "full_time",
-      "order": 8
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "88505fa2-7e7f-47c0-b94d-589a17441e53",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.937Z",
-      "updated_at": "2026-10-22T09:57:06.937Z",
-      "employer": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-      "client": null,
-      "start_date": "2024-06-01",
-      "end_date": "2025-02-01",
-      "employment_type": "full_time",
-      "order": 4
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "887f28a7-ba51-4eac-ad42-ea9585ffc901",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.894Z",
-      "updated_at": "2026-10-22T09:57:06.894Z",
-      "employer": "fbe06afa-8e34-4b2f-a63f-fa13c01ebecd",
-      "client": "86070473-a7df-4d14-8c30-51bbbb70ba32",
-      "start_date": "2026-03-01",
-      "end_date": "2026-09-01",
-      "employment_type": "full_time",
-      "order": 1
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "c9083397-4dd8-4dc8-8941-3602ed7dc3a9",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.976Z",
-      "updated_at": "2026-10-22T09:57:06.976Z",
-      "employer": "b95eef28-7f9d-4a55-b367-e815e3b5282a",
-      "client": null,
-      "start_date": "2019-11-01",
-      "end_date": "2020-08-01",
-      "employment_type": "full_time",
-      "order": 9
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "d80001c8-441e-4875-867f-81745280f3cb",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.944Z",
-      "updated_at": "2026-10-22T09:57:06.944Z",
-      "employer": "bb3ee231-d497-4638-af9e-a933bc30b4ae",
-      "client": null,
-      "start_date": "2023-10-01",
-      "end_date": "2024-08-01",
-      "employment_type": "full_time",
-      "order": 5
-    }
-  },
-  {
-    "model": "experiences.employment",
-    "pk": "db5b9194-6d28-48fe-8bc0-0a1e4867eca6",
-    "fields": {
-      "created_at": "2026-10-22T09:57:06.992Z",
-      "updated_at": "2026-10-22T09:57:06.992Z",
-      "employer": "aabc5b73-4f17-4579-a91b-1f6ddb858c55",
-      "client": null,
-      "start_date": "2018-04-01",
-      "end_date": "2018-07-01",
-      "employment_type": "full_time",
-      "order": 11
-    }
-  },
-  {
     "model": "experiences.experience",
     "pk": "12626e90-8aed-4df6-9e52-d4f019ecd02c",
     "fields": {
       "created_at": "2026-10-22T09:57:06.898Z",
       "updated_at": "2026-10-22T09:57:06.898Z",
-      "employment": "887f28a7-ba51-4eac-ad42-ea9585ffc901",
       "slug": "railway-point-app",
       "role": "Mobile Developer, PG",
       "start_date": "2026-03-01",
@@ -765,7 +308,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.963Z",
       "updated_at": "2026-10-22T09:57:06.963Z",
-      "employment": "5dc01f64-0a48-46b4-9fcd-bcda5a53b519",
       "slug": "miraikan-navigation-app",
       "role": "Mobile Developer, PG",
       "start_date": "2021-07-01",
@@ -781,7 +323,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.976Z",
       "updated_at": "2026-10-22T09:57:06.976Z",
-      "employment": "c9083397-4dd8-4dc8-8941-3602ed7dc3a9",
       "slug": "lion-fx-remake",
       "role": "Mobile Developer, PG",
       "start_date": "2019-11-01",
@@ -797,7 +338,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.992Z",
       "updated_at": "2026-10-22T09:57:06.992Z",
-      "employment": "db5b9194-6d28-48fe-8bc0-0a1e4867eca6",
       "slug": "fire-department-training-system",
       "role": "Web Developer, PG",
       "start_date": "2018-04-01",
@@ -813,7 +353,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.929Z",
       "updated_at": "2026-10-22T09:57:06.929Z",
-      "employment": "5a6313d7-481d-496e-a815-b4fd29f02da7",
       "slug": "cikoma",
       "role": "Mobile Developer (Programmer)",
       "start_date": "2024-10-01",
@@ -829,7 +368,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.937Z",
       "updated_at": "2026-10-22T09:57:06.937Z",
-      "employment": "88505fa2-7e7f-47c0-b94d-589a17441e53",
       "slug": "unione",
       "role": "Mobile Developer (Programmer)",
       "start_date": "2024-06-01",
@@ -845,7 +383,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:07.000Z",
       "updated_at": "2026-10-22T09:57:07.000Z",
-      "employment": "068ed555-c179-4d68-a15e-e9dc5203f00e",
       "slug": "restaurant-management-system-official-website",
       "role": "Web Developer, PG",
       "start_date": "2017-08-01",
@@ -861,7 +398,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.950Z",
       "updated_at": "2026-10-22T09:57:06.950Z",
-      "employment": "7a30f1c9-9f46-4258-8389-22475731e937",
       "slug": "rakuten-pasha",
       "role": "Mobile Engineer",
       "start_date": "2022-01-01",
@@ -877,7 +413,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.982Z",
       "updated_at": "2026-10-22T09:57:06.982Z",
-      "employment": "61d61dbd-3396-41bc-8ce7-6709fcb201bf",
       "slug": "public-facility-management-system",
       "role": "Web Developer, PG",
       "start_date": "2018-08-01",
@@ -893,7 +428,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.944Z",
       "updated_at": "2026-10-22T09:57:06.944Z",
-      "employment": "d80001c8-441e-4875-867f-81745280f3cb",
       "slug": "wapochi",
       "role": "Mobile Developer (Programmer)",
       "start_date": "2023-10-01",
@@ -909,7 +443,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.917Z",
       "updated_at": "2026-10-22T09:57:06.917Z",
-      "employment": "0e14d4d6-1597-4eba-ac6c-06c05ce5dc45",
       "slug": "at-home-maid-cafe",
       "role": "Mobile Developer (Programmer)",
       "start_date": "2025-02-01",
@@ -925,7 +458,6 @@
     "fields": {
       "created_at": "2026-10-22T09:57:06.968Z",
       "updated_at": "2026-10-22T09:57:06.968Z",
-      "employment": "85f69ed9-f49b-4f2f-8202-8350415ffd57",
       "slug": "lion-fx-update",
       "role": "Mobile Developer, PG",
       "start_date": "2020-09-01",
@@ -946,7 +478,9 @@
       "title": "Rakuten Pasha",
       "overview": "Developed and maintained Android and iOS applications for a mobile coupon platform, delivering new features, UI improvements, and performance optimizations while collaborating with cross-functional engineering teams.",
       "responsibilities": "Enhanced the UI/UX of both Android and iOS applications, maintained HTTP/API communication flows, improved application stability and performance, and collaborated with backend teams to integrate RESTful APIs.",
-      "contributions": "Reduced crashes by approximately 2% through Firebase Crashlytics-driven analysis and optimization, while delivering new UI components and ongoing maintenance for a high-traffic coupon platform."
+      "contributions": "Reduced crashes by approximately 2% through Firebase Crashlytics-driven analysis and optimization, while delivering new UI components and ongoing maintenance for a high-traffic coupon platform.",
+      "employer": "Robert Walters",
+      "client": "Rakuten Inc."
     }
   },
   {
@@ -960,7 +494,9 @@
       "title": "Miraikan Navigation App",
       "overview": "Developed an iOS application for navigation inside a museum.",
       "responsibilities": "Implemented navigation features with a third-party SDK, added accessibility and TTS features, and integrated the existing website into the iOS app.",
-      "contributions": "Improved museum visitor navigation and accessibility support with a mobile-first experience tailored to the venue environment."
+      "contributions": "Improved museum visitor navigation and accessibility support with a mobile-first experience tailored to the venue environment.",
+      "employer": "PTSC",
+      "client": null
     }
   },
   {
@@ -974,7 +510,9 @@
       "title": "WaPOCHI",
       "overview": "Developed Android smartphone and Wear OS applications for remotely controlling connected devices through real-time network communication.",
       "responsibilities": "Implemented new remote control features with WebSocket communication, improved smartphone and wearable UI/UX, migrated smartphone functionality to Wear OS, and developed additional Wear OS widgets.",
-      "contributions": "Delivered usability improvements and application maintenance for connected-device control experiences across both mobile and wearable interfaces."
+      "contributions": "Delivered usability improvements and application maintenance for connected-device control experiences across both mobile and wearable interfaces.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -988,7 +526,9 @@
       "title": "Railway Point App",
       "overview": "As part of the support for the construction of a data utilization platform for a railway company.",
       "responsibilities": "Supported the development, maintenance, and operation of a railway company loyalty-points application and data utilization platform, including requirements analysis, system design, implementation, testing, evaluation, and operational support for iOS and Android mobile applications.",
-      "contributions": "Delivered seven new features and resolved seven defects, producing more than 4,000 lines of code while upgrading iOS 26, Android 16, and third-party libraries; supported Docker image builds and AWS ECR operations."
+      "contributions": "Delivered seven new features and resolved seven defects, producing more than 4,000 lines of code while upgrading iOS 26, Android 16, and third-party libraries; supported Docker image builds and AWS ECR operations.",
+      "employer": "NTT Data",
+      "client": "Railway company"
     }
   },
   {
@@ -1002,7 +542,9 @@
       "title": "LION FX (Remake)",
       "overview": "Full remake of the existing LION FX iOS application, including design, implementation, testing, and offshore coordination.",
       "responsibilities": "Designed and created views, prepared technical documents, managed source code, and coordinated with offshore team members as part of a mobile app rebuild for investors.",
-      "contributions": "Rebuilt the iOS experience with a new architecture and documentation flow while keeping cross-team quality control and release management intact."
+      "contributions": "Rebuilt the iOS experience with a new architecture and documentation flow while keeping cross-team quality control and release management intact.",
+      "employer": "JFX Ltd",
+      "client": null
     }
   },
   {
@@ -1016,7 +558,9 @@
       "title": "Rakuten Pasha",
       "overview": "Developed and maintained Android and iOS applications for a mobile coupon platform, delivering new features, UI improvements, and performance optimizations while collaborating with cross-functional engineering teams.",
       "responsibilities": "Enhanced the UI/UX of both Android and iOS applications, maintained HTTP/API communication flows, improved application stability and performance, and collaborated with backend teams to integrate RESTful APIs.",
-      "contributions": "Reduced crashes by approximately 2% through Firebase Crashlytics-driven analysis and optimization, while delivering new UI components and ongoing maintenance for a high-traffic coupon platform."
+      "contributions": "Reduced crashes by approximately 2% through Firebase Crashlytics-driven analysis and optimization, while delivering new UI components and ongoing maintenance for a high-traffic coupon platform.",
+      "employer": "Robert Walters",
+      "client": "Rakuten Inc."
     }
   },
   {
@@ -1030,7 +574,9 @@
       "title": "Restaurant Management System and Official Website",
       "overview": "Built a restaurant management system and official website for operations, ordering, sales statistics, and public-facing pages.",
       "responsibilities": "Created and tested features, adjusted layouts, and maintained a Laravel 5 MVC system with restaurant operations and customer content workflows.",
-      "contributions": "Delivered a web portal for operational management and a public website for the restaurant business while supporting digital ordering and sales tracking."
+      "contributions": "Delivered a web portal for operational management and a public website for the restaurant business while supporting digital ordering and sales tracking.",
+      "employer": "Breakfast Courier",
+      "client": null
     }
   },
   {
@@ -1044,7 +590,9 @@
       "title": "UNIONE",
       "overview": "Developed an Android application for remotely controlling smart chair functions through network communication.",
       "responsibilities": "Enhanced the application UI/UX, implemented and maintained HTTP communication features, improved WebSocket functionality, and developed stub servers for testing while supporting integration test and issue resolution.",
-      "contributions": "Validated communication between the mobile application and hardware devices, improving the reliability of remote chair control workflows across Android systems."
+      "contributions": "Validated communication between the mobile application and hardware devices, improving the reliability of remote chair control workflows across Android systems.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -1058,7 +606,9 @@
       "title": "Public Facility Management System",
       "overview": "Built a REST API for a municipal facility management system and smartphone app that served staff information, facility status, and nearest-facility lookup features.",
       "responsibilities": "Designed features, created technical documents, deployed to IIS7, managed source code and releases, designed databases, and validated Redis-backed data flow and frontend functions.",
-      "contributions": "Delivered a facility management backend and smartphone integration layer used for staff operations, facility visibility, and service information delivery."
+      "contributions": "Delivered a facility management backend and smartphone integration layer used for staff operations, facility visibility, and service information delivery.",
+      "employer": "Shenzhen Tomee Technology Ltd",
+      "client": null
     }
   },
   {
@@ -1072,7 +622,9 @@
       "title": "At-home Maid Cafe",
       "overview": "Developed and maintained a multi-platform membership and store management solution consisting of an iPad application for customer check-in, an Android membership application, and an iOS membership application.",
       "responsibilities": "Developed the iPad application from scratch using SwiftUI, implemented new features for Android and iOS with WebView and JavaScript bridge integration, integrated camera functionality with AVFoundation, and collaborated with frontend developers on ReactJS and VueJS-based integration validation.",
-      "contributions": "Delivered feature development, bug fixes, and maintenance across multiple mobile platforms while integrating third-party printer SDKs and supporting a multi-platform customer-facing workflow."
+      "contributions": "Delivered feature development, bug fixes, and maintenance across multiple mobile platforms while integrating third-party printer SDKs and supporting a multi-platform customer-facing workflow.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -1086,7 +638,9 @@
       "title": "Miraikan Navigation App",
       "overview": "Developed an iOS application for navigation inside a museum.",
       "responsibilities": "Implemented navigation features with a third-party SDK, added accessibility and TTS features, and integrated the existing website into the iOS app.",
-      "contributions": "Improved museum visitor navigation and accessibility support with a mobile-first experience tailored to the venue environment."
+      "contributions": "Improved museum visitor navigation and accessibility support with a mobile-first experience tailored to the venue environment.",
+      "employer": "PTSC",
+      "client": null
     }
   },
   {
@@ -1100,7 +654,9 @@
       "title": "Fire Department Training System",
       "overview": "Developed an MVC-based web management system and REST API for collecting training and evaluation data from mobile inputs.",
       "responsibilities": "Designed and tested features, created technical documents, deployed the website on IIS5, managed source code and releases, and wrote SQL queries for operational data management.",
-      "contributions": "Provided a web platform for training records, evaluation workflows, and mobile data capture for fire-department operations."
+      "contributions": "Provided a web platform for training records, evaluation workflows, and mobile data capture for fire-department operations.",
+      "employer": "Shenzhen Tomee Technology Ltd",
+      "client": null
     }
   },
   {
@@ -1114,7 +670,9 @@
       "title": "Restaurant Management System and Official Website",
       "overview": "Built a restaurant management system and official website for operations, ordering, sales statistics, and public-facing pages.",
       "responsibilities": "Created and tested features, adjusted layouts, and maintained a Laravel 5 MVC system with restaurant operations and customer content workflows.",
-      "contributions": "Delivered a web portal for operational management and a public website for the restaurant business while supporting digital ordering and sales tracking."
+      "contributions": "Delivered a web portal for operational management and a public website for the restaurant business while supporting digital ordering and sales tracking.",
+      "employer": "Breakfast Courier",
+      "client": null
     }
   },
   {
@@ -1128,7 +686,9 @@
       "title": "CiKoMa",
       "overview": "Maintained and enhanced a Wear OS application for testing and operational support of an autonomous driving system.",
       "responsibilities": "Improved the application UI/UX with Jetpack Compose, updated WebSocket communication for real-time interaction and testing, resolved Text-to-Speech issues, and built local testing tools using ExpressJS and WebSocket.",
-      "contributions": "Supported feature implementation, debugging, and testing activities while ensuring the wearable app remained compatible with autonomous-driving operational workflows."
+      "contributions": "Supported feature implementation, debugging, and testing activities while ensuring the wearable app remained compatible with autonomous-driving operational workflows.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -1142,7 +702,9 @@
       "title": "Public Facility Management System",
       "overview": "Built a REST API for a municipal facility management system and smartphone app that served staff information, facility status, and nearest-facility lookup features.",
       "responsibilities": "Designed features, created technical documents, deployed to IIS7, managed source code and releases, designed databases, and validated Redis-backed data flow and frontend functions.",
-      "contributions": "Delivered a facility management backend and smartphone integration layer used for staff operations, facility visibility, and service information delivery."
+      "contributions": "Delivered a facility management backend and smartphone integration layer used for staff operations, facility visibility, and service information delivery.",
+      "employer": "Shenzhen Tomee Technology Ltd",
+      "client": null
     }
   },
   {
@@ -1156,7 +718,9 @@
       "title": "LION FX (Update)",
       "overview": "Updated and extended the existing LION FX application with new views, technical documentation, and cross-team coordination with an offshore development team.",
       "responsibilities": "Designed, created, and tested views; created technical documents; managed source code; and communicated with offshore team members to support the FX trading application release.",
-      "contributions": "Extended the investor-facing mobile app with refreshed views and documentation while maintaining smooth offshore collaboration across Android and iOS codebases."
+      "contributions": "Extended the investor-facing mobile app with refreshed views and documentation while maintaining smooth offshore collaboration across Android and iOS codebases.",
+      "employer": "JFX Ltd",
+      "client": null
     }
   },
   {
@@ -1170,7 +734,9 @@
       "title": "UNIONE",
       "overview": "Developed an Android application for remotely controlling smart chair functions through network communication.",
       "responsibilities": "Enhanced the application UI/UX, implemented and maintained HTTP communication features, improved WebSocket functionality, and developed stub servers for testing while supporting integration test and issue resolution.",
-      "contributions": "Validated communication between the mobile application and hardware devices, improving the reliability of remote chair control workflows across Android systems."
+      "contributions": "Validated communication between the mobile application and hardware devices, improving the reliability of remote chair control workflows across Android systems.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -1184,7 +750,9 @@
       "title": "WaPOCHI",
       "overview": "Developed Android smartphone and Wear OS applications for remotely controlling connected devices through real-time network communication.",
       "responsibilities": "Implemented new remote control features with WebSocket communication, improved smartphone and wearable UI/UX, migrated smartphone functionality to Wear OS, and developed additional Wear OS widgets.",
-      "contributions": "Delivered usability improvements and application maintenance for connected-device control experiences across both mobile and wearable interfaces."
+      "contributions": "Delivered usability improvements and application maintenance for connected-device control experiences across both mobile and wearable interfaces.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -1198,7 +766,9 @@
       "title": "Railway Point App",
       "overview": "As part of the support for the construction of a data utilization platform for a railway company.",
       "responsibilities": "Supported the development, maintenance, and operation of a railway company loyalty-points application and data utilization platform, including requirements analysis, system design, implementation, testing, evaluation, and operational support for iOS and Android mobile applications.",
-      "contributions": "Delivered seven new features and resolved seven defects, producing more than 4,000 lines of code while upgrading iOS 26, Android 16, and third-party libraries; supported Docker image builds and AWS ECR operations."
+      "contributions": "Delivered seven new features and resolved seven defects, producing more than 4,000 lines of code while upgrading iOS 26, Android 16, and third-party libraries; supported Docker image builds and AWS ECR operations.",
+      "employer": "NTT Data",
+      "client": "Railway company"
     }
   },
   {
@@ -1212,7 +782,9 @@
       "title": "Fire Department Training System",
       "overview": "Developed an MVC-based web management system and REST API for collecting training and evaluation data from mobile inputs.",
       "responsibilities": "Designed and tested features, created technical documents, deployed the website on IIS5, managed source code and releases, and wrote SQL queries for operational data management.",
-      "contributions": "Provided a web platform for training records, evaluation workflows, and mobile data capture for fire-department operations."
+      "contributions": "Provided a web platform for training records, evaluation workflows, and mobile data capture for fire-department operations.",
+      "employer": "Shenzhen Tomee Technology Ltd",
+      "client": null
     }
   },
   {
@@ -1226,7 +798,9 @@
       "title": "CiKoMa",
       "overview": "Maintained and enhanced a Wear OS application for testing and operational support of an autonomous driving system.",
       "responsibilities": "Improved the application UI/UX with Jetpack Compose, updated WebSocket communication for real-time interaction and testing, resolved Text-to-Speech issues, and built local testing tools using ExpressJS and WebSocket.",
-      "contributions": "Supported feature implementation, debugging, and testing activities while ensuring the wearable app remained compatible with autonomous-driving operational workflows."
+      "contributions": "Supported feature implementation, debugging, and testing activities while ensuring the wearable app remained compatible with autonomous-driving operational workflows.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -1240,7 +814,9 @@
       "title": "LION FX (Update)",
       "overview": "Updated and extended the existing LION FX application with new views, technical documentation, and cross-team coordination with an offshore development team.",
       "responsibilities": "Designed, created, and tested views; created technical documents; managed source code; and communicated with offshore team members to support the FX trading application release.",
-      "contributions": "Extended the investor-facing mobile app with refreshed views and documentation while maintaining smooth offshore collaboration across Android and iOS codebases."
+      "contributions": "Extended the investor-facing mobile app with refreshed views and documentation while maintaining smooth offshore collaboration across Android and iOS codebases.",
+      "employer": "JFX Ltd",
+      "client": null
     }
   },
   {
@@ -1254,7 +830,9 @@
       "title": "LION FX (Remake)",
       "overview": "Full remake of the existing LION FX iOS application, including design, implementation, testing, and offshore coordination.",
       "responsibilities": "Designed and created views, prepared technical documents, managed source code, and coordinated with offshore team members as part of a mobile app rebuild for investors.",
-      "contributions": "Rebuilt the iOS experience with a new architecture and documentation flow while keeping cross-team quality control and release management intact."
+      "contributions": "Rebuilt the iOS experience with a new architecture and documentation flow while keeping cross-team quality control and release management intact.",
+      "employer": "JFX Ltd",
+      "client": null
     }
   },
   {
@@ -1268,7 +846,9 @@
       "title": "At-home Maid Cafe",
       "overview": "Developed and maintained a multi-platform membership and store management solution consisting of an iPad application for customer check-in, an Android membership application, and an iOS membership application.",
       "responsibilities": "Developed the iPad application from scratch using SwiftUI, implemented new features for Android and iOS with WebView and JavaScript bridge integration, integrated camera functionality with AVFoundation, and collaborated with frontend developers on ReactJS and VueJS-based integration validation.",
-      "contributions": "Delivered feature development, bug fixes, and maintenance across multiple mobile platforms while integrating third-party printer SDKs and supporting a multi-platform customer-facing workflow."
+      "contributions": "Delivered feature development, bug fixes, and maintenance across multiple mobile platforms while integrating third-party printer SDKs and supporting a multi-platform customer-facing workflow.",
+      "employer": "Up-frontier Inc",
+      "client": null
     }
   },
   {
@@ -3188,7 +2768,7 @@
       "skill": "4e953f12-791a-4fd1-8a8d-dbda634ddf44",
       "language_code": "en",
       "display_name": "Swift",
-      "description": "Apple’s primary programming language for iOS and macOS."
+      "description": "Apple\u2019s primary programming language for iOS and macOS."
     }
   },
   {
@@ -3930,7 +3510,7 @@
       "created_at": "2026-10-22T09:57:06.883Z",
       "updated_at": "2026-10-22T09:57:06.883Z",
       "profile": "29566b8b-8172-49ce-826c-2de0a66d929d",
-      "address": "〒215-0003 Kanagawa, Yokohama City, Kanagawa Ward, Rokkakubashi 1-18-17\nHakuraku, Toyoko Line",
+      "address": "\u3012215-0003 Kanagawa, Yokohama City, Kanagawa Ward, Rokkakubashi 1-18-17\nHakuraku, Toyoko Line",
       "phone_number": "+81 (090) 6500-9687",
       "citizenship": "Chinese",
       "visa_type": "ESI",

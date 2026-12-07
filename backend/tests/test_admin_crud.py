@@ -102,7 +102,7 @@ def test_admin_experience_create_allows_blank_slug():
 
 
 @pytest.mark.django_db
-def test_admin_experience_create_without_employer_uses_default_organization():
+def test_admin_experience_create_without_employer_stores_empty_employer():
     User = get_user_model()
     user = User.objects.create_user(
         username="employer-admin",
@@ -137,7 +137,7 @@ def test_admin_experience_create_without_employer_uses_default_organization():
         content_type="application/json",
     )
     assert response.status_code == 201
-    assert response.json()["employer"] == "Portfolio"
+    assert response.json()["employer"] == ""
 
 
 @pytest.mark.django_db
