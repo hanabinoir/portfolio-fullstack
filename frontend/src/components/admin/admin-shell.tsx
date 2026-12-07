@@ -4,17 +4,25 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { getAdminSessionStatus, logoutAdmin } from "@/lib/admin-api";
+import { AdminLanguageProvider, useAdminLanguage } from "@/lib/use-admin-language";
 
 const navItems = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/profile", label: "Profile" },
-  { href: "/admin/experiences", label: "Experiences" },
-  { href: "/admin/skills", label: "Skills" },
+  { href: "/admin", label: "OVERVIEW", subtitle: "Dashboard" },
+  { href: "/admin/profile", label: "IDENTITY", subtitle: "Profile" },
+  { href: "/admin/experiences", label: "MISSION LOG", subtitle: "Experiences" },
+  { href: "/admin/skills", label: "LOADOUT", subtitle: "Skills" },
 ] as const;
 
+function isNavActive(pathname: string, href: string): boolean {
+  if (href === "/admin") {
+    return pathname === "/admin" || pathname === "/admin/";
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function AdminShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
   const router = useRouter();
   const [isReady, setIsReady] = useState(false);
 
@@ -37,6 +45,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     void checkAuth();
   }, [router]);
 
+  if (!isReady) {
+    return <div className="admin-loading">Checking access…</div>;
+  }
+
+  return (
+    <AdminLanguageProvider>
+      <AdminShellLayout>{children}</AdminShellLayout>
+    </AdminLanguageProvider>
+  );
+}
+
+function AdminShellLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [language, setLanguage] = useAdminLanguage();
+
   const activePath = useMemo(() => {
     if (pathname === "/admin" || pathname === "/admin/") return "/admin";
     return pathname;
@@ -52,87 +76,67 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     router.replace("/admin/login");
   };
 
-  if (!isReady) {
-    return (
-      <div
-        style={{
-          minHeight: "100vh",
-          display: "grid",
-          placeItems: "center",
-          background: "#0b1020",
-          color: "#e5eefb",
-          fontFamily: "sans-serif",
-        }}
-      >
-        Checking access…
-      </div>
-    );
-  }
-
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "grid",
-        gridTemplateColumns: "240px minmax(0, 1fr)",
-        background: "#0b1020",
-        color: "#e5eefb",
-        fontFamily: "sans-serif",
-      }}
-    >
-      <aside
-        style={{
-          borderRight: "1px solid rgba(148, 163, 184, 0.2)",
-          background: "rgba(15, 23, 42, 0.95)",
-          padding: "24px 20px",
-        }}
-      >
-        <div style={{ marginBottom: 32, fontWeight: 700, fontSize: 20 }}>
-          Portfolio Admin
+    <main className="page-shell">
+      <div className="portfolio-layout">
+        <aside className="sidebar" aria-label="Admin navigation">
+          <Link className="brand" href="/admin">
+            <span className="brand-mark" aria-hidden="true">
+              A//
+            </span>
+            <span>Portfolio // Admin</span>
+          </Link>
+
+          <nav className="nav-list" aria-label="Admin sections">
+            {navItems.map((item) => {
+              const isActive = isNavActive(activePath, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`nav-item${isActive ? " active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  <span className="nav-label">{item.label}</span>
+                  <span className="nav-subtitle">{item.subtitle}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="admin-sidebar-footer">
+            <div className="sidebar-footer">
+              <span className="status-dot" aria-hidden="true" />
+              <span>Admin terminal</span>
+            </div>
+            <button type="button" className="admin-logout-button" onClick={() => void signOut()}>
+              Log out
+            </button>
+          </div>
+        </aside>
+
+        <div className="content">
+          <header className="content-header">
+            <div>
+              <p className="eyebrow">Content terminal</p>
+              <h1 className="page-title">Portfolio admin</h1>
+            </div>
+            <LanguageSwitcher
+              variant="button"
+              locale={language}
+              onChange={setLanguage}
+              ariaLabel="Content language"
+            />
+          </header>
+
+          <div className="section-stack">{children}</div>
+
+          <footer className="page-footer">
+            <span>Manage profile, experiences, and skills.</span>
+            <span className="footer-code">SYS // ADMIN</span>
+          </footer>
         </div>
-
-        <nav aria-label="Admin navigation" style={{ display: "grid", gap: 8 }}>
-          {navItems.map((item) => {
-            const isActive = activePath === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                style={{
-                  textDecoration: "none",
-                  display: "block",
-                  padding: "10px 12px",
-                  borderRadius: 10,
-                  background: isActive ? "#1d4ed8" : "transparent",
-                  color: isActive ? "#ffffff" : "#cbd5e1",
-                  fontWeight: isActive ? 600 : 400,
-                }}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => void signOut()}
-          style={{
-            marginTop: 28,
-            width: "100%",
-            padding: "10px 12px",
-            borderRadius: 10,
-            border: "1px solid rgba(148, 163, 184, 0.3)",
-            background: "transparent",
-            color: "#e2e8f0",
-            cursor: "pointer",
-          }}
-        >
-          Log out
-        </button>
-      </aside>
-
-      <main style={{ padding: 32 }}>{children}</main>
-    </div>
+      </div>
+    </main>
   );
 }

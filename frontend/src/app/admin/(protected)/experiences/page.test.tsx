@@ -71,7 +71,7 @@ describe("AdminExperiencesPage", () => {
     await screen.findByText("Platform overview");
 
     expect(screen.queryByLabelText("Overview Markdown source")).toBeNull();
-    expect(screen.getByRole("link", { name: "+ Create" }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "Create experience" }).getAttribute("href")).toBe(
       "/admin/experiences/new",
     );
   });

@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 
-import { AdminLanguageTabs } from "@/components/admin/admin-language-tabs";
 import {
   createAdminExperience,
   getAdminExperience,
@@ -13,7 +12,7 @@ import {
 } from "@/lib/admin-api";
 import { fromApiLanguage } from "@/lib/language-code";
 import { localeNames } from "@/lib/i18n";
-import { useAdminLanguage } from "@/lib/use-admin-language";
+import { useAdminLanguage, useBeforeAdminLanguageChange } from "@/lib/use-admin-language";
 import type { AdminExperienceFormData, ExperienceResponse, LanguageCode } from "@/types/api";
 
 function localDateISO(date = new Date()): string {
@@ -99,7 +98,7 @@ export interface ExperienceEditorProps {
 
 export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) {
   const router = useRouter();
-  const [language, setLanguage] = useAdminLanguage();
+  const [language] = useAdminLanguage();
   const [form, setForm] = useState<AdminExperienceFormData>(() =>
     createEmptyExperienceForm(language),
   );
@@ -203,14 +202,9 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
     void loadExperienceForLanguage(language);
   }, [language, loadExperienceForLanguage, mode]);
 
-  const handleLanguageChange = (nextLanguage: LanguageCode) => {
-    if (nextLanguage === language) {
-      return;
-    }
-
-    stashCurrentLocalizedDraft(language);
-    setLanguage(nextLanguage);
-  };
+  useBeforeAdminLanguageChange((from) => {
+    stashCurrentLocalizedDraft(from);
+  });
 
   const currentlyWorking = form.end_date === null;
 
@@ -259,81 +253,69 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
   const showingFallback = contentLanguage !== null && contentLanguage !== language;
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{
-        display: "grid",
-        gap: 16,
-        padding: 24,
-        borderRadius: 16,
-        background: "rgba(15, 23, 42, 0.8)",
-        border: "1px solid rgba(148, 163, 184, 0.2)",
-      }}
-    >
-      <AdminLanguageTabs language={language} onChange={handleLanguageChange} />
-
+    <form className="admin-form" onSubmit={handleSubmit}>
       {showingFallback ? (
-        <p style={{ margin: 0, color: "#fcd34d", fontSize: 14 }}>
+        <p className="fallback-note" role="note">
           No {localeNames[language]} copy yet. You are seeing {localeNames[contentLanguage]}{" "}
           fallback. Saving will write the {localeNames[language]} translation.
         </p>
       ) : null}
 
-      {isLoadingLanguage ? <div style={{ color: "#cbd5e1" }}>Loading translation…</div> : null}
+      {isLoadingLanguage ? <p className="empty-state">Loading translation…</p> : null}
 
-      <label style={{ display: "grid", gap: 8 }}>
+      <label className="admin-field">
         <span>Title</span>
         <input
+          className="admin-input"
           value={form.title}
           onChange={(event) => handleField("title", event.target.value)}
-          style={inputStyle}
           disabled={isLoadingLanguage}
         />
       </label>
 
-      <label style={{ display: "grid", gap: 8 }}>
+      <label className="admin-field">
         <span>Role</span>
         <input
+          className="admin-input"
           value={form.role}
           onChange={(event) => handleField("role", event.target.value)}
-          style={inputStyle}
           disabled={isLoadingLanguage}
         />
       </label>
 
-      <label style={{ display: "grid", gap: 8 }}>
+      <label className="admin-field">
         <span>Employer</span>
         <input
+          className="admin-input"
           value={form.employer}
           onChange={(event) => handleField("employer", event.target.value)}
-          style={inputStyle}
           disabled={isLoadingLanguage}
         />
       </label>
 
-      <label style={{ display: "grid", gap: 8 }}>
+      <label className="admin-field">
         <span>Client</span>
         <input
+          className="admin-input"
           value={form.client ?? ""}
           onChange={(event) => handleField("client", event.target.value || null)}
-          style={inputStyle}
           disabled={isLoadingLanguage}
         />
       </label>
 
-      <div style={{ display: "grid", gap: 16 }}>
-        <label style={{ display: "grid", gap: 8 }}>
+      <div className="section-stack">
+        <label className="admin-field">
           <span>Start date</span>
           <input
             type="date"
+            className="admin-input"
             value={form.start_date}
             onChange={(event) => handleField("start_date", event.target.value)}
-            style={inputStyle}
             disabled={isLoadingLanguage}
           />
         </label>
 
-        <label style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+        <label className="admin-field-inline">
           <input
             type="checkbox"
             checked={currentlyWorking}
@@ -343,15 +325,15 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
           <span>Currently working</span>
         </label>
 
-        <label style={{ display: "grid", gap: 8 }}>
+        <label className="admin-field">
           <span>End date</span>
           <input
             type="date"
+            className="admin-input"
             value={form.end_date ?? ""}
             disabled={currentlyWorking || isLoadingLanguage}
             onChange={(event) => handleField("end_date", event.target.value || null)}
             style={{
-              ...inputStyle,
               opacity: currentlyWorking ? 0.5 : 1,
               cursor: currentlyWorking ? "not-allowed" : "text",
             }}
@@ -380,7 +362,7 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
         disabled={isLoadingLanguage}
       />
 
-      <label style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+      <label className="admin-field-inline">
         <input
           type="checkbox"
           checked={form.is_published}
@@ -390,34 +372,25 @@ export function ExperienceEditor({ mode, experienceId }: ExperienceEditorProps) 
         <span>Published</span>
       </label>
 
-      {status ? <div role="status" style={{ color: "#bfdbfe" }}>{status}</div> : null}
+      {status ? (
+        <p role="status" className="admin-status">
+          {status}
+        </p>
+      ) : null}
 
-      <FormFooter>
-        <button type="button" onClick={handleDiscard} style={secondaryButtonStyle}>
+      <div className="admin-form-footer">
+        <button type="button" className="admin-button-secondary" onClick={handleDiscard}>
           × Discard
         </button>
-        <button type="submit" disabled={isSaving || isLoadingLanguage} style={buttonStyle}>
+        <button
+          type="submit"
+          className="admin-button-primary"
+          disabled={isSaving || isLoadingLanguage}
+        >
           {mode === "edit" ? "Update experience" : "Create experience"}
         </button>
-      </FormFooter>
+      </div>
     </form>
-  );
-}
-
-function FormFooter({ children }: { children: React.ReactNode }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 12,
-        flexWrap: "wrap",
-        paddingTop: 8,
-      }}
-    >
-      {children}
-    </div>
   );
 }
 
@@ -436,18 +409,12 @@ function MarkdownField({
   const [showPreview, setShowPreview] = useState(false);
 
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 12,
-          flexWrap: "wrap",
-        }}
-      >
-        <label htmlFor={fieldId}>{label}</label>
-        <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14 }}>
+    <div className="admin-field">
+      <div className="admin-toolbar">
+        <label className="admin-toolbar-title" htmlFor={fieldId}>
+          {label}
+        </label>
+        <label className="admin-field-inline">
           <input
             type="checkbox"
             checked={showPreview}
@@ -460,22 +427,13 @@ function MarkdownField({
 
       {showPreview ? (
         <div
-          className="markdown-preview"
+          className="markdown-preview admin-markdown-preview-box"
           aria-label={`${label} Markdown preview`}
-          style={{
-            minHeight: 160,
-            padding: "10px 12px",
-            borderRadius: 10,
-            border: "1px solid rgba(148, 163, 184, 0.3)",
-            background: "#111827",
-            color: "#e2e8f0",
-            overflowWrap: "anywhere",
-          }}
         >
           {value.trim() ? (
             <ReactMarkdown remarkPlugins={[remarkBreaks]}>{value}</ReactMarkdown>
           ) : (
-            <p style={{ margin: 0, color: "#94a3b8" }}>Nothing to preview yet.</p>
+            <p className="empty-state">Nothing to preview yet.</p>
           )}
         </div>
       ) : (
@@ -487,39 +445,8 @@ function MarkdownField({
           onChange={(event) => onChange(event.target.value)}
           placeholder="Write Markdown..."
           disabled={disabled}
-          style={{ ...inputStyle, minHeight: 160, resize: "vertical" }}
         />
       )}
     </div>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "#0f172a",
-  color: "#f8fafc",
-  boxSizing: "border-box",
-};
-
-const buttonStyle: React.CSSProperties = {
-  width: "fit-content",
-  padding: "12px 16px",
-  border: 0,
-  borderRadius: 10,
-  background: "#2563eb",
-  color: "#fff",
-  fontWeight: 700,
-  cursor: "pointer",
-};
-
-const secondaryButtonStyle: React.CSSProperties = {
-  padding: "12px 16px",
-  borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "transparent",
-  color: "#e2e8f0",
-  cursor: "pointer",
-};

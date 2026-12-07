@@ -3,19 +3,14 @@
 import { useParams } from "next/navigation";
 
 import { ExperienceEditor } from "@/components/admin/experience-editor";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 export default function AdminExperienceEditPage() {
   const params = useParams<{ id: string }>();
 
   return (
-    <div style={{ display: "grid", gap: 24 }}>
-      <header>
-        <p style={{ margin: 0, color: "#93c5fd", fontSize: 12, textTransform: "uppercase", letterSpacing: 1.5 }}>
-          Edit experience
-        </p>
-        <h1 style={{ margin: "8px 0 0", fontSize: 32 }}>Edit experience</h1>
-      </header>
-
+    <div className="section-stack">
+      <AdminPageHeader eyebrow="Mission log" title="Edit experience" />
       <ExperienceEditor mode="edit" experienceId={params.id} />
     </div>
   );

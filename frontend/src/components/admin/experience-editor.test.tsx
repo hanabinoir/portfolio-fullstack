@@ -23,6 +23,7 @@ vi.mock("@/lib/use-admin-language", () => ({
     const React = require("react") as typeof import("react");
     return React.useState<import("@/types/api").LanguageCode>("en");
   },
+  useBeforeAdminLanguageChange: vi.fn(),
 }));
 
 describe("ExperienceEditor", () => {

@@ -3,13 +3,9 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import type { LanguageCode } from "@/types/api";
-import {
-  localeNames,
-  localeTags,
-  messages,
-  sectionIds,
-} from "@/lib/i18n";
+import { localeTags, messages, sectionIds } from "@/lib/i18n";
 
 type SectionId = (typeof sectionIds)[number];
 
@@ -88,18 +84,7 @@ export function PortfolioShell({ locale, children }: PortfolioShellProps) {
               <p className="eyebrow">{text.eyebrow}</p>
               <h1 className="page-title">{text.title}</h1>
             </div>
-            <nav className="lang-switcher" aria-label={text.languageLabel}>
-              {(Object.keys(localeNames) as LanguageCode[]).map((code) => (
-                <Link
-                  key={code}
-                  href={code === "en" ? pathname : `${pathname}?lang=${code}`}
-                  aria-current={locale === code ? "true" : undefined}
-                  aria-label={localeNames[code]}
-                >
-                  {text.languageShortNames[code]}
-                </Link>
-              ))}
-            </nav>
+            <LanguageSwitcher variant="link" locale={locale} pathname={pathname} />
           </header>
 
           <div className="section-stack">{children}</div>

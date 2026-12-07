@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 
+import { AdminIconButton } from "@/components/admin/admin-icon-button";
+import { IconCheck, IconPlus, IconTrash } from "@/components/admin/admin-icons";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import {
   createAdminProfileLink,
   deleteAdminProfileLink,
@@ -226,54 +229,45 @@ export default function AdminProfilePage() {
   };
 
   return (
-    <div style={{ display: "grid", gap: 16 }}>
-      <header>
-        <p style={{ margin: 0, color: "#93c5fd", fontSize: 12, textTransform: "uppercase", letterSpacing: 1.5 }}>
-          Manage profile
-        </p>
-        <h1 style={{ margin: "8px 0 0", fontSize: 32 }}>Profile</h1>
-      </header>
+    <div className="section-stack">
+      <AdminPageHeader eyebrow="Identity" title="Profile" />
 
-      <form
-        onSubmit={handleSubmit}
-        style={{ display: "grid", gap: 24, background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(148, 163, 184, 0.2)", borderRadius: 16, padding: 24 }}
-      >
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-          <label style={{ display: "grid", gap: 8 }}>
+      <form className="admin-form" onSubmit={handleSubmit}>
+        <div className="admin-form-grid">
+          <label className="admin-field">
             <span>Display name</span>
             <input
+              className="admin-input"
               value={form.display_name}
               onChange={(event) => handleField("display_name", event.target.value)}
-              style={inputStyle}
             />
           </label>
 
-          <label style={{ display: "grid", gap: 8 }}>
+          <label className="admin-field">
             <span>Profile picture URL</span>
             <input
+              className="admin-input"
               value={form.profile_picture_url ?? ""}
               onChange={(event) => handleField("profile_picture_url", event.target.value)}
-              style={inputStyle}
             />
           </label>
         </div>
 
-        <label style={{ display: "grid", gap: 8 }}>
+        <label className="admin-field">
           <span>Summary</span>
           <textarea
             rows={6}
             value={form.summary}
             onChange={(event) => handleField("summary", event.target.value)}
-            style={{ ...inputStyle, resize: "vertical" }}
           />
         </label>
 
-        <div style={{ display: "grid", gap: 12 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-            <div style={{ fontWeight: 600 }}>Profile links</div>
-            <button type="button" onClick={handleAddLink} style={secondaryButtonStyle}>
-              Add link
-            </button>
+        <div className="section-stack">
+          <div className="admin-toolbar">
+            <h2 className="admin-toolbar-title">Profile links</h2>
+            <AdminIconButton label="Add link" variant="create" onClick={handleAddLink}>
+              <IconPlus />
+            </AdminIconButton>
           </div>
 
           {form.links.map((link, index) => (
@@ -295,7 +289,7 @@ export default function AdminProfilePage() {
           ))}
         </div>
 
-        <label style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+        <label className="admin-field-inline">
           <input
             type="checkbox"
             checked={form.is_active}
@@ -305,12 +299,12 @@ export default function AdminProfilePage() {
         </label>
 
         {status ? (
-          <div role="status" style={{ color: "#bfdbfe" }}>
+          <p role="status" className="admin-status">
             {status}
-          </div>
+          </p>
         ) : null}
 
-        <button type="submit" disabled={isSaving} style={{ ...buttonStyle, opacity: isSaving ? 0.7 : 1 }}>
+        <button type="submit" className="admin-button-primary" disabled={isSaving}>
           {isSaving ? "Saving..." : "Save profile"}
         </button>
       </form>
@@ -344,21 +338,20 @@ function ProfileLinkEditorRow({
   return (
     <div
       onFocus={onSelect}
-      style={{
-        display: "grid",
-        gap: 12,
-        padding: 14,
-        borderRadius: 12,
-        border: selected ? "1px solid rgba(96, 165, 250, 0.6)" : "1px solid rgba(148, 163, 184, 0.2)",
-        background: "rgba(15, 23, 42, 0.55)",
-      }}
+      className={`admin-link-row${selected ? " is-selected" : ""}`}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12 }}>
-        <input value={link.label} onChange={(event) => onLabelChange(event.target.value)} placeholder="Label" style={inputStyle} />
+      <div className="admin-form-grid">
+        <input
+          className="admin-input"
+          value={link.label}
+          onChange={(event) => onLabelChange(event.target.value)}
+          placeholder="Label"
+          aria-label="Link label"
+        />
         <select
           value={link.link_type}
           onChange={(event) => onTypeChange(event.target.value)}
-          style={inputStyle}
+          aria-label="Link type"
         >
           <option value="website">Website</option>
           <option value="github">GitHub</option>
@@ -369,62 +362,33 @@ function ProfileLinkEditorRow({
         <input
           type="number"
           min={1}
+          className="admin-input"
           value={link.order}
           onChange={(event) => onOrderChange(Number(event.target.value) || 1)}
           placeholder="Order"
-          style={inputStyle}
+          aria-label="Link order"
         />
       </div>
 
-      <input value={link.url} onChange={(event) => onUrlChange(event.target.value)} placeholder="https://" style={inputStyle} />
+      <input
+        className="admin-input"
+        value={link.url}
+        onChange={(event) => onUrlChange(event.target.value)}
+        placeholder="https://"
+        aria-label="Link URL"
+      />
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button type="button" onClick={onSave} style={secondaryButtonStyle}>
-          {link.id ? "Update link" : "Create link"}
-        </button>
-        <button type="button" onClick={onRemove} style={dangerButtonStyle}>
-          Remove
-        </button>
-        <span style={{ alignSelf: "center", color: "#94a3b8", fontSize: 12 }}>
+      <div className="admin-row-actions">
+        <AdminIconButton label="Save link" onClick={onSave}>
+          <IconCheck />
+        </AdminIconButton>
+        <AdminIconButton label="Remove link" variant="danger" onClick={onRemove}>
+          <IconTrash />
+        </AdminIconButton>
+        <span className="admin-link-row-status">
           {index + 1} / {link.id ? "saved" : "unsaved"}
         </span>
       </div>
     </div>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "#0f172a",
-  color: "#f8fafc",
-  boxSizing: "border-box",
-};
-
-const buttonStyle: React.CSSProperties = {
-  padding: "12px 16px",
-  border: 0,
-  borderRadius: 10,
-  background: "#2563eb",
-  color: "#fff",
-  fontWeight: 700,
-  cursor: "pointer",
-};
-
-const secondaryButtonStyle: React.CSSProperties = {
-  padding: "8px 12px",
-  border: "1px solid rgba(148, 163, 184, 0.35)",
-  borderRadius: 10,
-  background: "rgba(30, 41, 59, 0.95)",
-  color: "#e2e8f0",
-  fontWeight: 600,
-  cursor: "pointer",
-};
-
-const dangerButtonStyle: React.CSSProperties = {
-  ...secondaryButtonStyle,
-  borderColor: "rgba(248, 113, 113, 0.45)",
-  color: "#fecaca",
-};
